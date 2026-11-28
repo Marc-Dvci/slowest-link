@@ -16,7 +16,7 @@ In business-continuity audits I worked on, recovery times were set one applicati
 
 | Live page | Built with | Store | Headline result |
 |---|---|---|---|
-| [Open it](https://marc-dvci.github.io/slowest-link/) (Relate runs in the tab) | Relate by Neo4j 1.2.0: Python, CLI, MCP, WebAssembly | Markdown directory store, [`plan/`](plan/) | Stopping 20 components of the OpenTelemetry demo shop took a function down 40 times: it predicted 39, with 4 false alarms; the architecture diagram alone raised 91 |
+| [Open it](https://marc-dvci.github.io/slowest-link/) (Relate runs in the tab) | Relate by Neo4j 1.4.0: Python, CLI, MCP, WebAssembly | Markdown directory store, [`plan/`](plan/) | Stopping 20 components of the OpenTelemetry demo shop took a function down 40 times: it predicted 39, with 4 false alarms; the architecture diagram alone raised 91 |
 
 [For judges](#for-judges) · [See it work](#see-it-work) · [Use case](#use-case) · [How it uses Relate](#how-it-uses-relate) · [Agents](#agents) · [Results](#results) · [Run it](#run-it) · [Where the data lives](#where-the-data-lives)
 
@@ -35,7 +35,7 @@ In business-continuity audits I worked on, recovery times were set one applicati
 
 ![The browser page switching from the plan view (no broken promise) to the architecture view (all five 1-hour promises late) to the evidence view (four functions late, through the 4-hour database and the cart chain); each function is a line drawn to scale, the tick is its promise and red marks the time past it](docs/views.gif)
 
-The page above runs Relate 1.2.0 in the browser tab, compiled to WebAssembly. It loads the plan, runs the same Cypher as the command line, and draws each function as a line. The stations are the components it waits for, in restore order; the tick is its promise; the ringed station is its slowest link. Checked one component at a time, the plan keeps every promise; followed through the published architecture, all five 1-hour promises are late; through what each function really calls, four functions are.
+The page above runs Relate 1.4.0 in the browser tab, compiled to WebAssembly. It loads the plan, runs the same Cypher as the command line, and draws each function as a line. The stations are the components it waits for, in restore order; the tick is its promise; the ringed station is its slowest link. Checked one component at a time, the plan keeps every promise; followed through the published architecture, all five 1-hour promises are late; through what each function really calls, four functions are.
 
 ```text
 $ python -m slowest_link guard --call "frontend->product-catalog" --for "Browse the shop"
@@ -232,7 +232,7 @@ With Docker: `docker compose up web` serves the page at http://localhost:8080, a
 
 In Claude Code, the repository's [`.mcp.json`](.mcp.json) offers the `slowest-link` MCP server and the skill loads from `.claude/skills/`. Any MCP client can start it with `python -m slowest_link mcp`.
 
-To explore the vault with the Relate CLI, version 1.2.0 like the Python package ([install](https://relatedb.ai/docs/get-started/install/)):
+To explore the vault with the Relate CLI, version 1.4.0 like the Python package ([install](https://relatedb.ai/docs/get-started/install/)):
 
 ```sh
 relate --read-only --database plan "MATCH (f:Function) RETURN f.name, f.promise_min ORDER BY f.name"
