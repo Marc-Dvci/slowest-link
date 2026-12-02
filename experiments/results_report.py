@@ -161,13 +161,18 @@ def main() -> None:
         out += [
             "## Agent evaluation",
             "",
-            "| How the model answered | Correct | Tool calls | Prompt tokens |",
-            "|---|---|---|---|",
+            "| How the model answered | Correct | Median seconds | Output tokens per answer | Tool calls | Prompt tokens |",
+            "|---|---|---|---|---|---|",
         ]
+        labels = {
+            "plan": "Reading the plan's own documents",
+            "files": "Reading the Slowest Link vault's notes",
+            "tools": "With the Slowest Link tools on Relate",
+        }
         for mode, row in agent.items():
-            label = "Reading the plan's notes" if mode == "files" else "With the Slowest Link tools on Relate"
             out.append(
-                f"| {label} | {row['correct']} of {row['answers']} ({pct(row['share'])}) | {row['tool_calls']} | "
+                f"| {labels[mode]} | {row['correct']} of {row['answers']} ({pct(row['share'])}) | "
+                f"{row['median_seconds']} | {row['output_tokens_per_answer']:,} | {row['tool_calls']} | "
                 f"{row['prompt_tokens']:,} |"
             )
         out.append("")

@@ -156,6 +156,7 @@ async def test_the_mcp_server_offers_the_checks_as_tools(vault: Path) -> None:
         "list_functions",
         "check_promises",
         "explain_function",
+        "functions_depending_on",
         "what_if",
         "check_new_call",
         "get_schema",
@@ -175,3 +176,19 @@ def test_the_mcp_what_if_tool_answers_from_the_graph(vault: Path) -> None:
     tool = {t.name: t for t in server._tool_manager.list_tools()}["what_if"]  # noqa: SLF001
     result = tool.fn(notice="kafka is down for 3 hours")
     assert result["outage_min"] == 180 and result["components"][0]["component"] == "kafka"
+
+
+def test_the_mcp_dependents_tool_names_the_functions_a_component_can_stop(vault: Path) -> None:
+    server = build_server(vault)
+    tool = {t.name: t for t in server._tool_manager.list_tools()}["functions_depending_on"]  # noqa: SLF001
+    assert [f["function"] for f in tool.fn(component="ad")["functions"]] == ["Show ads"]
+    kafka = tool.fn(component="kafka")["functions"]
+    assert [f["function"] for f in kafka] == [
+        "Place an order",
+        "Record orders in accounting",
+        "Screen orders for fraud",
+    ]
+    assert kafka[0]["path"] == ["frontend-proxy", "frontend", "checkout", "kafka"]
+    assert tool.fn(component="email")["functions"] == []  # a test proved orders survive without it
+    assert len(tool.fn(component="email", view="architecture")["functions"]) == 7
+    assert "error" in tool.fn(component="nothing")

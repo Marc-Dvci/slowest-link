@@ -34,8 +34,11 @@ changes to promises and recovery times are made in the notes and reviewed as dif
   4 false alarms. Taking out the three corrections the tests wrote afterwards, today's plan gives the frozen
   predictions back exactly.
 - The browser code gives the command line's answers on 28 of 28 cases ([`web/test/parity.mjs`](../web/test/parity.mjs)).
-- Agents: Qwen 3.8 Flash answered 12 questions three times each. Reading the plan's notes: 36 of 36 correct, 85 seconds
-  per answer. Calling the tools: 31 of 36 correct, 21 seconds per answer.
+- 9,020 of 10,000 random plans that pass today's one-at-a-time check still have a function whose slowest link is past
+  its promise, on the measured paths ([`evidence/sensitivity.json`](../evidence/sensitivity.json)).
+- Agents: Qwen 3.8 Flash answered 12 questions three times each. Reading the plan's own documents: 19 of 36 correct.
+  Reading the Slowest Link vault's notes: 36 of 36, 39 seconds per answer at the median. Calling the tools: 31 of 36,
+  11 seconds per answer.
 
 ## Human oversight
 

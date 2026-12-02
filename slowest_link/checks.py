@@ -161,6 +161,21 @@ def reach(conn: relate.Connection, view: View) -> dict[str, set[str]]:
     return result
 
 
+def dependents_query(view: View) -> str:
+    return _paths(view) + (
+        "WITH f, d, names WHERE d.name = $component\n"
+        "WITH f, names ORDER BY size(names) ASC, names\n"
+        "RETURN f.name AS function, f.promise_min AS promise_min, collect(names)[0] AS path ORDER BY function"
+    )
+
+
+def dependents(conn: relate.Connection, view: View, component: str) -> list[dict[str, Any]]:
+    """The functions that depend on a component in a view, each with its shortest path to it."""
+    if not rows(conn, "MATCH (c {name: $name}) WHERE NOT c:Function AND NOT c:Test RETURN c.name", {"name": component}):
+        raise KeyError(component)
+    return rows(conn, dependents_query(view), {"component": component})
+
+
 def profile_query(view: View) -> str:
     return (
         _paths(view)

@@ -1,11 +1,18 @@
-"""Agent evaluation: the same continuity questions, answered by one model in two ways.
+"""Agent evaluation: the same continuity questions, answered by one model in three ways.
 
-    python experiments/agent_eval.py freeze            # write the questions and their answers from the checks
-    python experiments/agent_eval.py run --repeats 3   # ask the model (needs DASHSCOPE_API_KEY or ~/.bailian)
-    python experiments/agent_eval.py grade             # grade the recorded answers (no key needed)
+    python experiments/agent_eval.py freeze                        # the questions and their answers, from the checks
+    python experiments/agent_eval.py run --repeats 3 --workers 4   # ask the model (DASHSCOPE_API_KEY or ~/.bailian)
+    python experiments/agent_eval.py grade                         # grade the recorded answers (no key needed)
 
-- **files**: the model reads every note of the plan vault, pasted into its context.
-- **tools**: the model calls the Slowest Link tools (the MCP server's tools, run in process on Relate).
+- **plan**: the model reads the plan's own documents, as a continuity team keeps them: the business impact analysis,
+  the recovery objectives and the published architecture diagram (sources/).
+- **files**: the model reads every note of the Slowest Link vault (plan/), traces and test evidence included, pasted
+  into its context.
+- **tools**: the model calls the Slowest Link tools (the MCP server's tools, run in process on Relate). When it answers
+  without calling any tool, it is told once to call one first: the skill's rule that every number comes from a tool.
+
+A first run (14 November 2026) had the files and tools arms only, without the reminder and without the
+functions_depending_on tool; its records are in evidence/agent-eval/v1/.
 
 The answers come from the deterministic checks and are frozen before any model runs. Each recorded answer is graded
 by exact match: the same set of names, or the same number.
@@ -17,9 +24,12 @@ import argparse
 import json
 import os
 import re
+import statistics
 import sys
+import threading
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +42,9 @@ from slowest_link.store import open_store, rows  # noqa: E402
 
 OUT = ROOT / "evidence" / "agent-eval"
 VAULT = ROOT / "plan"
+SOURCES = ROOT / "sources"
+MODES = ("plan", "files", "tools")
+REMINDER = "Call a Slowest Link tool first: every number in the answer must come from a tool result."
 MODEL = "qwen3.8-flash"
 MAX_TOOL_ROUNDS = 8
 SYSTEM = (
@@ -94,7 +107,13 @@ def questions() -> list[dict[str, Any]]:
     ]  # fmt: skip
 
 
-# --- the two ways of answering ------------------------------------------------------------------------------------
+# --- the three ways of answering ----------------------------------------------------------------------------------
+
+
+def plan_context() -> str:
+    """The plan as a continuity team keeps it: the impact analysis, the recovery objectives, the architecture."""
+    files = ["business-impact-analysis.csv", "recovery-objectives.csv", "otel-demo-architecture.mmd"]
+    return "\n\n".join(f"=== {name} ===\n{(SOURCES / name).read_text(encoding='utf-8')}" for name in files)
 
 
 def files_context() -> str:
@@ -159,20 +178,30 @@ def chat(url: str, key: str, messages: list[dict[str, Any]], tools: list[dict[st
 
 def ask(mode: str, question: str, url: str, key: str, specs: list[dict[str, Any]], run: Any) -> dict[str, Any]:
     messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM}]
-    if mode == "files":
+    if mode == "plan":
+        messages.append(
+            {"role": "user", "content": f"The plan's documents:\n\n{plan_context()}\n\nQuestion: {question}"}
+        )
+    elif mode == "files":
         messages.append({"role": "user", "content": f"The plan's notes:\n\n{files_context()}\n\nQuestion: {question}"})
     else:
         messages.append({"role": "user", "content": question})
     calls: list[dict[str, Any]] = []
     usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    reminded = False
     for _ in range(MAX_TOOL_ROUNDS + 1):
         reply = chat(url, key, messages, specs if mode == "tools" else None)
         for k in usage:
             usage[k] += int(reply.get("usage", {}).get(k, 0))
         message = reply["choices"][0]["message"]
         tool_calls = message.get("tool_calls") or []
+        if not tool_calls and mode == "tools" and not calls and not reminded:
+            reminded = True  # answered from memory: the skill's rule, said once
+            messages.append({"role": "assistant", "content": message.get("content") or ""})
+            messages.append({"role": "user", "content": REMINDER})
+            continue
         if not tool_calls:
-            return {"text": message.get("content") or "", "tool_calls": calls, "usage": usage}
+            return {"text": message.get("content") or "", "tool_calls": calls, "usage": usage, "reminded": reminded}
         messages.append({"role": "assistant", "content": message.get("content") or "", "tool_calls": tool_calls})
         for call in tool_calls:
             name = call["function"]["name"]
@@ -183,7 +212,7 @@ def ask(mode: str, question: str, url: str, key: str, specs: list[dict[str, Any]
             output = run(name, arguments)
             calls.append({"name": name, "arguments": arguments})
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})
-    return {"text": "", "tool_calls": calls, "usage": usage, "stopped": "too many tool rounds"}
+    return {"text": "", "tool_calls": calls, "usage": usage, "reminded": reminded, "stopped": "too many tool rounds"}
 
 
 # --- grading --------------------------------------------------------------------------------------------------------
@@ -213,16 +242,25 @@ def correct(kind: str, truth: Any, given: Any) -> bool:
 def grade(qs: list[dict[str, Any]], runs: list[dict[str, Any]]) -> dict[str, Any]:
     truth = {q["id"]: q for q in qs}
     table: dict[str, dict[str, Any]] = {}
-    for r in runs:
+    seconds: dict[str, list[float]] = {}
+    for r in sorted(runs, key=lambda r: (MODES.index(r["mode"]), r["id"], r["repeat"])):
         q = truth[r["id"]]
         ok = correct(q["kind"], q["answer"], parse_answer(r["text"]))
-        row = table.setdefault(r["mode"], {"answers": 0, "correct": 0, "tool_calls": 0, "prompt_tokens": 0})
+        row = table.setdefault(
+            r["mode"],
+            {"answers": 0, "correct": 0, "tool_calls": 0, "reminded": 0, "prompt_tokens": 0, "completion_tokens": 0},
+        )
         row["answers"] += 1
         row["correct"] += ok
         row["tool_calls"] += len(r["tool_calls"])
+        row["reminded"] += bool(r.get("reminded"))
         row["prompt_tokens"] += r["usage"]["prompt_tokens"]
-    for row in table.values():
+        row["completion_tokens"] += r["usage"]["completion_tokens"]
+        seconds.setdefault(r["mode"], []).append(r["seconds"])
+    for mode, row in table.items():
         row["share"] = round(row["correct"] / row["answers"], 3) if row["answers"] else None
+        row["median_seconds"] = round(statistics.median(seconds[mode]), 1)
+        row["output_tokens_per_answer"] = round(row["completion_tokens"] / row["answers"])
     return table
 
 
@@ -230,6 +268,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["freeze", "run", "grade"])
     ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=1, help="questions asked at the same time")
+    ap.add_argument("--modes", nargs="+", default=list(MODES), choices=MODES)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     qfile, rfile = OUT / "questions.json", OUT / "runs.jsonl"
@@ -247,19 +287,26 @@ def main() -> None:
                 if line.strip():
                     r = json.loads(line)
                     done.add((r["id"], r["mode"], r["repeat"]))
+        todo = [(repeat, mode, q) for repeat in range(a.repeats) for mode in a.modes for q in qs
+                if (q["id"], mode, repeat) not in done]  # fmt: skip
+        lock = threading.Lock()
         with rfile.open("a", encoding="utf-8") as sink:
-            for repeat in range(a.repeats):
-                for mode in ("files", "tools"):
-                    for q in qs:
-                        if (q["id"], mode, repeat) in done:
-                            continue
-                        started = time.time()
-                        result = ask(mode, q["question"], url, key, specs, run)
-                        record = {"id": q["id"], "mode": mode, "repeat": repeat, "model": MODEL,
-                                  "seconds": round(time.time() - started, 1), **result}  # fmt: skip
-                        sink.write(json.dumps(record) + "\n")
-                        sink.flush()
-                        print(q["id"], mode, repeat, correct(q["kind"], q["answer"], parse_answer(result["text"])))
+
+            def one(task: tuple[int, str, dict[str, Any]]) -> None:
+                repeat, mode, q = task
+                started = time.time()
+                result = ask(mode, q["question"], url, key, specs, run)
+                record = {"id": q["id"], "mode": mode, "repeat": repeat, "model": MODEL,
+                          "seconds": round(time.time() - started, 1), **result}  # fmt: skip
+                with lock:
+                    sink.write(json.dumps(record) + "\n")
+                    sink.flush()
+                    print(
+                        q["id"], mode, repeat, correct(q["kind"], q["answer"], parse_answer(result["text"])), flush=True
+                    )
+
+            with ThreadPoolExecutor(max_workers=a.workers) as pool:
+                list(pool.map(one, todo))
     runs = [json.loads(line) for line in rfile.read_text(encoding="utf-8").splitlines() if line.strip()]
     summary = grade(qs, runs)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

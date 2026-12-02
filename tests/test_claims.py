@@ -125,6 +125,62 @@ def test_the_recorded_agent_answers_grade_as_the_readme_says() -> None:
         if line.strip()
     ]
     summary = agent_eval.grade(questions, runs)
+    assert (summary["plan"]["correct"], summary["plan"]["answers"]) == (19, 36)
     assert (summary["files"]["correct"], summary["files"]["answers"]) == (36, 36)
     assert (summary["tools"]["correct"], summary["tools"]["answers"]) == (31, 36)
+    assert (
+        summary["plan"]["median_seconds"],
+        summary["files"]["median_seconds"],
+        summary["tools"]["median_seconds"],
+    ) == (
+        79.2,
+        38.8,
+        11.2,
+    )
+    assert summary["tools"]["reminded"] == 1
     assert summary == json.loads((ROOT / "evidence" / "agent-eval" / "summary.json").read_text(encoding="utf-8"))
+
+
+def test_plans_that_pass_todays_check_still_break_promises_through_the_measured_paths() -> None:
+    import sys
+
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import sensitivity
+
+    recorded = json.loads((ROOT / "evidence" / "sensitivity.json").read_text(encoding="utf-8"))
+    assert sensitivity.run() == recorded
+    assert (recorded["draws"], recorded["plans_passing_todays_check"]) == (10_000, 10_000)
+    assert recorded["with_a_slowest_link_past_a_promise"] == 9_020
+    assert recorded["with_a_broken_promise_in_the_evidence_view"] == 9_992
+    assert recorded["slowest_link_by_function"]["Place an order"] == 6_291
+
+
+def test_checkout_confirmed_orders_while_kafka_was_down_and_the_ledger_received_only_the_earlier_ones() -> None:
+    import gzip
+
+    timeline = {
+        t["test"]: t
+        for t in map(
+            json.loads, (ROOT / "evidence" / "e1e2" / "timeline.jsonl").read_text(encoding="utf-8").splitlines()
+        )
+    }
+    test = timeline["stop:kafka"]
+    with gzip.open(ROOT / "evidence" / "e1e2" / "probe.jsonl.gz", "rt", encoding="utf-8") as handle:
+        probes = [json.loads(line) for line in handle]
+    confirmed = [
+        p["t"] - test["t_fault"]
+        for p in probes
+        if p["journey"] == "user_checkout_single" and p["ok"] and test["t_baseline"] <= p["t"] <= test["t_end"]
+    ]
+    assert (sum(t < 0 for t in confirmed), sum(t >= 0 for t in confirmed)) == (20, 24)
+    assert 47 < max(confirmed) < 48 and test["not_recovered"] == ["user_checkout_single"]
+    backoffice = [
+        json.loads(line)
+        for line in (ROOT / "evidence" / "e1e2" / "backoffice.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    kafka = next(b for b in backoffice if b["test"] == "stop:kafka")
+    ledger = set(kafka["in_ledger"])
+    before = {o["id"] for o in kafka["orders"] if o["t"] < test["t_fault"]}
+    during = {o["id"] for o in kafka["orders"] if o["t"] >= test["t_fault"]}
+    assert (len(before), len(during)) == (20, 24)
+    assert ledger == before and not ledger & during  # every order confirmed while Kafka was down is missing

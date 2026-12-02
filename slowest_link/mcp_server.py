@@ -80,12 +80,25 @@ def build_server(vault: Path) -> MCPServer:
 
     @server.tool()
     def explain_function(function: str) -> dict[str, Any]:
-        """One function in every view: its dependencies, slowest link and longest restore chain, with paths."""
+        """One function in every view (plan, architecture, evidence): its dependencies, its slowest link (the
+        component with the longest recovery_min, and the path to it) and its longest restore chain, with paths. Use
+        the evidence view's values unless the question asks for another view."""
         with open_store(vault, read_only=True) as conn:
             try:
                 return {view: plain(checks.profile(conn, view, function)) for view in checks.VIEWS}
             except KeyError:
                 return {"error": f"no function named {function!r}"}
+
+    @server.tool()
+    def functions_depending_on(component: str, view: str = "evidence") -> dict[str, Any]:
+        """The functions that depend on a component, directly or through other calls, each with its shortest path
+        to it: the functions an outage of that component can stop. view: plan, architecture or evidence."""
+        v = _view(view)
+        with open_store(vault, read_only=True) as conn:
+            try:
+                return {"view": v, "component": component, "functions": plain(checks.dependents(conn, v, component))}
+            except KeyError:
+                return {"error": f"no component named {component!r}; get_schema and read_cypher list the names"}
 
     @server.tool()
     def what_if(notice: str, view: str = "evidence") -> dict[str, Any]:

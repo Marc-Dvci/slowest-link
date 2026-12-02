@@ -1,0 +1,45 @@
+{
+  "draws": 10000,
+  "seed": 2026,
+  "promise_tiers_min": [
+    60,
+    120,
+    240,
+    480,
+    1440
+  ],
+  "recovery_tiers_min": [
+    15,
+    30,
+    60,
+    120,
+    240,
+    480,
+    1440
+  ],
+  "plans_passing_todays_check": 10000,
+  "with_a_slowest_link_past_a_promise": 9020,
+  "with_a_broken_promise_in_the_evidence_view": 9992,
+  "slowest_link_by_function": {
+    "Add to cart": 3420,
+    "Browse the shop": 0,
+    "Place an order": 6291,
+    "Record orders in accounting": 2843,
+    "Screen orders for fraud": 2864,
+    "Show ads": 2911,
+    "Show recommendations": 1801,
+    "View a product": 1264,
+    "View cart": 2866
+  },
+  "broken_by_function": {
+    "Add to cart": 6637,
+    "Browse the shop": 1353,
+    "Place an order": 9289,
+    "Record orders in accounting": 6387,
+    "Screen orders for fraud": 5353,
+    "Show ads": 6548,
+    "Show recommendations": 6237,
+    "View a product": 4900,
+    "View cart": 5773
+  }
+}

@@ -25,8 +25,8 @@ In business-continuity audits I worked on, recovery times were set one applicati
 | Criterion | Where it is answered |
 |---|---|
 | Relate and connected context | [How it uses Relate](#how-it-uses-relate): the answers are path aggregates computed in Cypher on Relate ([`slowest_link/checks.py`](slowest_link/checks.py)); the plan is a Markdown vault Relate opens as a graph; the same queries run in the CLI, the MCP server and the browser ([parity check](web/test/parity.mjs)) |
-| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, agent skill and hook, CI guard, browser page, Docker images; 143 tests and 12 browser tests |
-| Usefulness | [Use case](#use-case), [Results](#results): every finding comes from the OpenTelemetry Astronomy Shop run unmodified, its traces and 34 outage tests on it |
+| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, agent skill and hook, CI guard, browser page, Docker images; 146 tests and 12 browser tests |
+| Usefulness | [Use case](#use-case), [Results](#results): every finding comes from the OpenTelemetry Astronomy Shop run unmodified, its traces and 34 outage tests on it; an open upstream issue reports the order loss the Kafka test measured; 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise |
 | Documentation and reproducibility | [Run it](#run-it) needs no keys and no Docker; [`experiments/PROTOCOL.md`](experiments/PROTOCOL.md) and the committed evidence reproduce every number |
 | Creativity | A recovery promise checked as a path through a graph, with three kinds of evidence on each edge: declared, observed, proved by a test |
 | AI and agentic capabilities | [Agents](#agents): MCP tools, an agent skill, a coding-agent hook that blocks a promise-breaking change, and a measured agent evaluation |
@@ -121,22 +121,27 @@ Plain code decides every finding, in Cypher on Relate. Models read and explain, 
 
 | Piece | What the agent gets |
 |---|---|
-| MCP server, `python -m slowest_link mcp` ([`.mcp.json`](.mcp.json)) | Seven tools: `check_promises`, `explain_function`, `what_if`, `check_new_call`, `list_functions`, `get_schema` and a read-only `read_cypher` |
+| MCP server, `python -m slowest_link mcp` ([`.mcp.json`](.mcp.json)) | Eight tools: `check_promises`, `explain_function`, `functions_depending_on`, `what_if`, `check_new_call`, `list_functions`, `get_schema` and a read-only `read_cypher` |
 | Agent skill ([`.claude/skills/slowest-link/SKILL.md`](.claude/skills/slowest-link/SKILL.md), [`AGENTS.md`](AGENTS.md)) | When to use each tool, the evidence view by default, and the rule that every number comes from a tool |
 | Coding-agent hook ([`.claude/settings.json`](.claude/settings.json)) | After an agent edits a note in `plan/`, the guard compares it with `HEAD`; a broken promise comes back to the agent as feedback ([a real session](examples/agent-session.md)) |
 | CI guard ([`plan-guard.yml`](.github/workflows/plan-guard.yml)) | A pull request that breaks a promise or makes one worse fails, with the path on the run page |
 
-**Agent evaluation.** Qwen 3.8 Flash answered the same 12 continuity questions three times each, in two ways, against
+**Agent evaluation.** Qwen 3.8 Flash answered the same 12 continuity questions three times each, in three ways, against
 answers taken from the checks and committed before it ran ([`experiments/agent_eval.py`](experiments/agent_eval.py),
 [`evidence/agent-eval/`](evidence/agent-eval/)):
 
-| How the model answered | Correct | Seconds per answer | Output tokens per answer |
+| How the model answered | Correct | Median seconds per answer | Output tokens per answer |
 |---|---|---|---|
-| Reading the plan's notes, pasted into its context | 36 of 36 | 85 | 5,130 |
-| Calling the Slowest Link tools on Relate | 31 of 36 | 21 | 1,108 |
+| Reading the plan's own documents: the impact analysis, the recovery objectives, the architecture diagram | 19 of 36 | 79 | 10,055 |
+| Reading the Slowest Link vault's notes, pasted into its context | **36 of 36** | 39 | 5,702 |
+| Calling the Slowest Link tools on Relate | 31 of 36 | **11** | **924** |
 
-Reading the whole vault in its context, the model answered every question. Through the tools, it answered in a quarter
-of the time, with a fifth of the output tokens.
+With the plan as continuity teams keep it, the model answered 19 of 36. With the graph Slowest Link builds, read as
+notes, it answered every question. Through the tools it answered in under a third of the time, with a sixth of the
+output tokens. Grading is exact, the same for every arm: three of the five tool answers graded wrong held exactly the
+right names, written as objects with their counts instead of a list of names. When the model answered without calling
+a tool, it was told once to call one, as the skill requires (1 answer of 36). A first run, with two arms and seven
+tools, is kept in [`evidence/agent-eval/v1/`](evidence/agent-eval/v1/).
 
 ## Results
 
@@ -157,6 +162,16 @@ Checked the way plans are checked today, every promise holds. Through what each 
 promises. "View cart" has no single component slower than its 1-hour promise, but its restore chain (front door,
 frontend, cart, cart cache) takes 1 h 30 min. The plan's own list for "Place an order" leaves out 6 of the components it
 depends on, the 4-hour database among them.
+
+### Plans that pass today's check
+
+The promises and recovery times above are this plan's inputs. To see whether the blind spot depends on them,
+[`experiments/sensitivity.py`](experiments/sensitivity.py) keeps the measured dependency paths and draws 10,000 plans at
+random from the usual tiers: promises of 1, 2, 4, 8 or 24 hours, and recovery times from 15 minutes to 24 hours, never
+longer than the promise of a function that lists the component. Every drawn plan passes today's check. In 9,020 of
+them, a function still depends on a component that recovers slower than its promise; counting restore chains, 9,992
+break a promise ([`evidence/sensitivity.json`](evidence/sensitivity.json)). "Place an order" alone has a slowest link
+past its promise in 6,291.
 
 The published architecture is accurate about which calls exist: all 24 calls seen in 1,037 traces are in it. It cannot
 say which journey uses which call, so it flags "Browse the shop" and "View cart" through the frontend's fan-out. Ten of
@@ -181,10 +196,13 @@ flag took down, 9 of 9, with 16 false alarms where the fault stayed below the th
 
 The tests also corrected the graph, and the corrections are reviewable diffs in [`plan/`](plan/):
 
-- **Kafka.** Checkout publishes each order to Kafka, and its traces mark the call asynchronous. Stopping Kafka for 60
-  seconds took "Place an order" down, and orders stayed down after Kafka came back, until the services were restarted.
-  The test recorded the call as `needed_by: Place an order`; the what-if "Kafka is down for 3 hours" now reports that
-  promise broken.
+- **Kafka.** Checkout publishes each order to Kafka, and its traces mark the call asynchronous. When Kafka stopped,
+  checkout went on confirming orders for 47 seconds, then timed out, and orders stayed down after Kafka came back,
+  until the services were restarted. The accounting ledger received the 20 orders confirmed before the stop and none of
+  the 24 confirmed after it. An open upstream issue, filed on 22 October 2026 against the same release, reports the
+  same loss: [opentelemetry-demo#4156](https://github.com/open-telemetry/opentelemetry-demo/issues/4156). The test
+  recorded the call as `needed_by: Place an order`; the what-if "Kafka is down for 3 hours" now reports that promise
+  broken.
 - **Email.** Every order's trace calls the email service, yet orders kept working while it was stopped. The test
   recorded `survives_without: Place an order`, and the email service no longer counts against that promise.
 - **Restarts.** Every other affected journey was back within 10.9 seconds of its component restarting.
@@ -228,6 +246,17 @@ python -m slowest_link guard --call "frontend->product-catalog" --for "Browse th
 python -m http.server 8080 --directory web         # the browser page, http://localhost:8080
 ```
 
+**One-minute check.** Each command prints the line in its comment:
+
+```sh
+python -m slowest_link explain "Place an order"      # slowest link: email, 1 h [ok], then astronomy-db, 4 h [BROKEN]
+python -m slowest_link whatif "Kafka is down for 3 hours"   # [BROKEN] Place an order: promises 1 h, out 3 h (through kafka)
+python -m slowest_link guard --call "frontend->product-catalog" --for "Browse the shop"   # NEW    Browse the shop: promises 1 h, restore chain 5 h
+```
+
+The first shows the same function in the plan's view (every listed component recovers within the hour) and through
+the published calls (the 4-hour database).
+
 With Docker: `docker compose up web` serves the page at http://localhost:8080, and `docker compose run --rm cli` runs the checks.
 
 In Claude Code, the repository's [`.mcp.json`](.mcp.json) offers the `slowest-link` MCP server and the skill loads from `.claude/skills/`. Any MCP client can start it with `python -m slowest_link mcp`.
@@ -239,7 +268,7 @@ relate --read-only --database plan "MATCH (f:Function) RETURN f.name, f.promise_
 relate serve --mcp stdio --database plan --read-only      # Relate's own MCP server on the plan
 ```
 
-Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 143 tests run in a new random order each time; they cover 98% of the decision core's lines and 92% of its branches, and CI fails below 90%. `cd web && npm ci && node test/parity.mjs` checks that the browser code gives the command line's answers on Relate's WebAssembly build, 28 of 28 cases. `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 12 tests of every section, including an axe-core scan with no serious accessibility violation.
+Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 146 tests run in a new random order each time; they cover 98% of the decision core's lines and 92% of its branches, and CI fails below 90%. `cd web && npm ci && node test/parity.mjs` checks that the browser code gives the command line's answers on Relate's WebAssembly build, 28 of 28 cases. `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 12 tests of every section, including an axe-core scan with no serious accessibility violation.
 
 To repeat the experiments on your own machine (Docker, about 8 GB of images), follow [`experiments/PROTOCOL.md`](experiments/PROTOCOL.md).
 
@@ -267,6 +296,9 @@ To repeat the experiments on your own machine (Docker, about 8 GB of images), fo
 | A notice about nothing in the plan matches no component | [`whatif.py`](slowest_link/whatif.py) | [`test_whatif.py`](tests/test_whatif.py) |
 | Every section of the page answers in a real browser, with no serious accessibility violation | [`web/js/app.js`](web/js/app.js) | [`test_page.py`](tests/test_page.py) |
 | The MCP tools cannot write to the plan | [`mcp_server.py`](slowest_link/mcp_server.py) | [`test_cli.py`](tests/test_cli.py) |
+| `functions_depending_on` names the functions a component can stop, with the path, in each view | [`checks.py`](slowest_link/checks.py), [`mcp_server.py`](slowest_link/mcp_server.py) | [`test_cli.py`](tests/test_cli.py) |
+| While Kafka was down, checkout confirmed 24 orders and none reached the ledger; the 20 confirmed before did | [`run_tests.py`](experiments/run_tests.py) | [`test_claims.py`](tests/test_claims.py) |
+| 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise | [`sensitivity.py`](experiments/sensitivity.py) | [`test_claims.py`](tests/test_claims.py) |
 
 ## Layout
 

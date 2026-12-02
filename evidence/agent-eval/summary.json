@@ -1,16 +1,35 @@
 {
+  "plan": {
+    "answers": 36,
+    "correct": 19,
+    "tool_calls": 0,
+    "reminded": 0,
+    "prompt_tokens": 67578,
+    "completion_tokens": 361992,
+    "share": 0.528,
+    "median_seconds": 79.2,
+    "output_tokens_per_answer": 10055
+  },
   "files": {
     "answers": 36,
     "correct": 36,
     "tool_calls": 0,
-    "prompt_tokens": 422070,
-    "share": 1.0
+    "reminded": 0,
+    "prompt_tokens": 421062,
+    "completion_tokens": 205276,
+    "share": 1.0,
+    "median_seconds": 38.8,
+    "output_tokens_per_answer": 5702
   },
   "tools": {
     "answers": 36,
     "correct": 31,
-    "tool_calls": 182,
-    "prompt_tokens": 546227,
-    "share": 0.861
+    "tool_calls": 187,
+    "reminded": 1,
+    "prompt_tokens": 353142,
+    "completion_tokens": 33273,
+    "share": 0.861,
+    "median_seconds": 11.2,
+    "output_tokens_per_answer": 924
   }
 }

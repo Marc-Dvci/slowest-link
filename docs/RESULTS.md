@@ -101,7 +101,8 @@ Stop tests that left a journey down until the services were restarted:
 
 ## Agent evaluation
 
-| How the model answered | Correct | Tool calls | Prompt tokens |
-|---|---|---|---|
-| Reading the plan's notes | 36 of 36 (100%) | 0 | 422,070 |
-| With the Slowest Link tools on Relate | 31 of 36 (86%) | 182 | 546,227 |
+| How the model answered | Correct | Median seconds | Output tokens per answer | Tool calls | Prompt tokens |
+|---|---|---|---|---|---|
+| Reading the plan's own documents | 19 of 36 (53%) | 79.2 | 10,055 | 0 | 67,578 |
+| Reading the Slowest Link vault's notes | 36 of 36 (100%) | 38.8 | 5,702 | 0 | 421,062 |
+| With the Slowest Link tools on Relate | 31 of 36 (86%) | 11.2 | 924 | 187 | 353,142 |
