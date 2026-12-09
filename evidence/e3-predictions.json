@@ -1,0 +1,769 @@
+{
+  "vault_commit": "9c5100b",
+  "windows": [
+    {
+      "id": "e3-01:fault",
+      "test": "e3-01",
+      "class": "slow dependency",
+      "title": "currency answers 200 ms late",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "currency",
+          "effect": "delay",
+          "delay_s": 0.2
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order"
+        ],
+        "impact": []
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": 0.474,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->currency Convert: 2 step(s) x 0.2 s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-02:fault",
+      "test": "e3-02",
+      "class": "slow dependency",
+      "title": "currency answers 800 ms late",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "currency",
+          "effect": "delay",
+          "delay_s": 0.8
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order"
+        ],
+        "impact": [
+          "Place an order"
+        ]
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "down",
+          "failure_rise": 0.0,
+          "p95_s": 1.674,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->currency Convert: 2 step(s) x 0.8 s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-03:fault",
+      "test": "e3-03",
+      "class": "slow dependency",
+      "title": "cart answers 110 ms late",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "cart",
+          "effect": "delay",
+          "delay_s": 0.11
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Add to cart",
+          "Place an order",
+          "View cart"
+        ],
+        "impact": [
+          "Place an order"
+        ]
+      },
+      "impact_detail": {
+        "Add to cart": {
+          "function": "Add to cart",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": 0.697,
+          "baseline_p95_s": 0.037,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->cart AddItem: 1 step(s) x 0.11 s",
+            "frontend->cart GetCart: 1 step(s) x 0.11 s",
+            "cart->valkey-cart query: 4 step(s) x 0.11 s on the way out"
+          ]
+        },
+        "Place an order": {
+          "function": "Place an order",
+          "state": "down",
+          "failure_rise": 0.0,
+          "p95_s": 1.394,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->cart EmptyCart: 1 step(s) x 0.11 s",
+            "checkout->cart GetCart: 1 step(s) x 0.11 s",
+            "frontend->cart AddItem: 1 step(s) x 0.11 s",
+            "frontend->cart GetCart: 1 step(s) x 0.11 s",
+            "cart->flagd ResolveFloat: 1 step(s) x 0.11 s on the way out",
+            "cart->valkey-cart query: 7 step(s) x 0.11 s on the way out"
+          ]
+        },
+        "View cart": {
+          "function": "View cart",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": 0.239,
+          "baseline_p95_s": 0.019,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->cart GetCart: 1 step(s) x 0.11 s",
+            "cart->valkey-cart query: 1 step(s) x 0.11 s on the way out"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-04:fault",
+      "test": "e3-04",
+      "class": "slow dependency",
+      "title": "kafka answers 2 s late",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "kafka",
+          "effect": "delay",
+          "delay_s": 2.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order",
+          "Record orders in accounting",
+          "Screen orders for fraud"
+        ],
+        "impact": []
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "reached",
+          "failure_rise": 0.0,
+          "p95_s": 0.074,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->kafka produce: the caller only waits for the write, a slow answer costs nothing"
+          ]
+        },
+        "Record orders in accounting": {
+          "function": "Record orders in accounting",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": null,
+          "baseline_p95_s": null,
+          "delay_s": 2.0,
+          "reasons": [
+            "accounting->kafka consume: 1 step(s) x 2 s"
+          ]
+        },
+        "Screen orders for fraud": {
+          "function": "Screen orders for fraud",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": null,
+          "baseline_p95_s": null,
+          "delay_s": 4.0,
+          "reasons": [
+            "fraud-detection->kafka consume: 2 step(s) x 2 s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-05:fault",
+      "test": "e3-05",
+      "class": "fallback",
+      "title": "email frozen",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "email",
+          "effect": "hang",
+          "duration_s": 60.0
+        }
+      ],
+      "predicted": {
+        "evidence": [],
+        "impact": [
+          "Place an order"
+        ]
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "down",
+          "failure_rise": 0.0,
+          "p95_s": 1.074,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->email /send_order_confirmation: waits 1 s, then carries on"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-06:fault",
+      "test": "e3-06",
+      "class": "fallback",
+      "title": "ad frozen",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "ad",
+          "effect": "hang",
+          "duration_s": 60.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Show ads"
+        ],
+        "impact": [
+          "Show ads"
+        ]
+      },
+      "impact_detail": {
+        "Show ads": {
+          "function": "Show ads",
+          "state": "down",
+          "failure_rise": 0.992,
+          "p95_s": 10.0,
+          "baseline_p95_s": 0.033,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->ad GetAds: no timeout, 99% of attempts wait until the client gives up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-07:fault",
+      "test": "e3-07",
+      "class": "fallback",
+      "title": "recommendation frozen",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "recommendation",
+          "effect": "hang",
+          "duration_s": 60.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Show recommendations"
+        ],
+        "impact": [
+          "Show recommendations"
+        ]
+      },
+      "impact_detail": {
+        "Show recommendations": {
+          "function": "Show recommendations",
+          "state": "down",
+          "failure_rise": 0.956,
+          "p95_s": 10.0,
+          "baseline_p95_s": 0.039,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-08:fault",
+      "test": "e3-08",
+      "class": "delayed queue",
+      "title": "accounting frozen for 150 s",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "accounting",
+          "effect": "hang",
+          "duration_s": 150.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Record orders in accounting"
+        ],
+        "impact": []
+      },
+      "impact_detail": {
+        "Record orders in accounting": {
+          "function": "Record orders in accounting",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": null,
+          "baseline_p95_s": null,
+          "delay_s": 150.0,
+          "reasons": [
+            "accounting frozen 150 s: its queue holds the orders until then"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-09:fault",
+      "test": "e3-09",
+      "class": "delayed queue",
+      "title": "fraud-detection frozen for 60 s",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "fraud-detection",
+          "effect": "hang",
+          "duration_s": 60.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Screen orders for fraud"
+        ],
+        "impact": []
+      },
+      "impact_detail": {
+        "Screen orders for fraud": {
+          "function": "Screen orders for fraud",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": null,
+          "baseline_p95_s": null,
+          "delay_s": 60.0,
+          "reasons": [
+            "fraud-detection frozen 60 s: its queue holds the orders until then"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-10:fault",
+      "test": "e3-10",
+      "class": "partial errors",
+      "title": "1 charge in 10 fails",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "payment",
+          "effect": "errors",
+          "share": 0.1,
+          "operations": [
+            "Charge"
+          ]
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order"
+        ],
+        "impact": []
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "slowed",
+          "failure_rise": 0.1,
+          "p95_s": 0.074,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->payment Charge: 10% of calls fail, and the error travels up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-11:fault",
+      "test": "e3-11",
+      "class": "partial errors",
+      "title": "half the charges fail",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "payment",
+          "effect": "errors",
+          "share": 0.5,
+          "operations": [
+            "Charge"
+          ]
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order"
+        ],
+        "impact": [
+          "Place an order"
+        ]
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "down",
+          "failure_rise": 0.5,
+          "p95_s": 0.074,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->payment Charge: 50% of calls fail, and the error travels up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-12:fault",
+      "test": "e3-12",
+      "class": "partial errors",
+      "title": "1 EmptyCart in 4 hangs",
+      "window": "fault",
+      "faults": [
+        {
+          "target": "cart",
+          "effect": "partial_hang",
+          "share": 0.25,
+          "operations": [
+            "EmptyCart"
+          ]
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Add to cart",
+          "Place an order",
+          "View cart"
+        ],
+        "impact": [
+          "Place an order"
+        ]
+      },
+      "impact_detail": {
+        "Add to cart": {
+          "function": "Add to cart",
+          "state": "reached",
+          "failure_rise": 0.0,
+          "p95_s": 0.037,
+          "baseline_p95_s": 0.037,
+          "delay_s": 0.0,
+          "reasons": []
+        },
+        "Place an order": {
+          "function": "Place an order",
+          "state": "down",
+          "failure_rise": 0.25,
+          "p95_s": 10.0,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->cart EmptyCart: no timeout, 25% of attempts wait until the client gives up"
+          ]
+        },
+        "View cart": {
+          "function": "View cart",
+          "state": "reached",
+          "failure_rise": 0.0,
+          "p95_s": 0.019,
+          "baseline_p95_s": 0.019,
+          "delay_s": 0.0,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "e3-13:both faults",
+      "test": "e3-13",
+      "class": "restore order",
+      "title": "currency 200 ms late and recommendation frozen; currency repaired first",
+      "window": "both faults",
+      "faults": [
+        {
+          "target": "currency",
+          "effect": "delay",
+          "delay_s": 0.2
+        },
+        {
+          "target": "recommendation",
+          "effect": "hang",
+          "duration_s": 120.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order",
+          "Show recommendations"
+        ],
+        "impact": [
+          "Show recommendations"
+        ]
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": 0.474,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->currency Convert: 2 step(s) x 0.2 s"
+          ]
+        },
+        "Show recommendations": {
+          "function": "Show recommendations",
+          "state": "down",
+          "failure_rise": 0.956,
+          "p95_s": 10.0,
+          "baseline_p95_s": 0.039,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-13:after the first repair",
+      "test": "e3-13",
+      "class": "restore order",
+      "title": "currency 200 ms late and recommendation frozen; currency repaired first",
+      "window": "after the first repair",
+      "faults": [
+        {
+          "target": "recommendation",
+          "effect": "hang",
+          "duration_s": 120.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Show recommendations"
+        ],
+        "impact": [
+          "Show recommendations"
+        ]
+      },
+      "impact_detail": {
+        "Show recommendations": {
+          "function": "Show recommendations",
+          "state": "down",
+          "failure_rise": 0.956,
+          "p95_s": 10.0,
+          "baseline_p95_s": 0.039,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-14:both faults",
+      "test": "e3-14",
+      "class": "restore order",
+      "title": "currency 200 ms late and recommendation frozen; recommendation repaired first",
+      "window": "both faults",
+      "faults": [
+        {
+          "target": "currency",
+          "effect": "delay",
+          "delay_s": 0.2
+        },
+        {
+          "target": "recommendation",
+          "effect": "hang",
+          "duration_s": 60.0
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order",
+          "Show recommendations"
+        ],
+        "impact": [
+          "Show recommendations"
+        ]
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": 0.474,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->currency Convert: 2 step(s) x 0.2 s"
+          ]
+        },
+        "Show recommendations": {
+          "function": "Show recommendations",
+          "state": "down",
+          "failure_rise": 0.956,
+          "p95_s": 10.0,
+          "baseline_p95_s": 0.039,
+          "delay_s": 0.0,
+          "reasons": [
+            "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3-14:after the first repair",
+      "test": "e3-14",
+      "class": "restore order",
+      "title": "currency 200 ms late and recommendation frozen; recommendation repaired first",
+      "window": "after the first repair",
+      "faults": [
+        {
+          "target": "currency",
+          "effect": "delay",
+          "delay_s": 0.2
+        }
+      ],
+      "predicted": {
+        "evidence": [
+          "Place an order"
+        ],
+        "impact": []
+      },
+      "impact_detail": {
+        "Place an order": {
+          "function": "Place an order",
+          "state": "slowed",
+          "failure_rise": 0.0,
+          "p95_s": 0.474,
+          "baseline_p95_s": 0.074,
+          "delay_s": 0.0,
+          "reasons": [
+            "checkout->currency Convert: 2 step(s) x 0.2 s"
+          ]
+        }
+      }
+    }
+  ],
+  "restore_order": [
+    {
+      "test": "e3-13",
+      "notice": "currency is slow and recommendation is not responding",
+      "evidence_view": {
+        "components": [
+          "currency",
+          "recommendation"
+        ],
+        "affected": [
+          "Place an order",
+          "Show recommendations"
+        ]
+      },
+      "impact_view": [
+        {
+          "fault": {
+            "target": "recommendation",
+            "effect": "hang",
+            "duration_s": 120.0
+          },
+          "takes_down": [
+            "Show recommendations"
+          ],
+          "tightest_promise_min": 480
+        },
+        {
+          "fault": {
+            "target": "currency",
+            "effect": "delay",
+            "delay_s": 0.2
+          },
+          "takes_down": [],
+          "tightest_promise_min": null
+        }
+      ]
+    },
+    {
+      "test": "e3-14",
+      "notice": "currency is slow and recommendation is not responding",
+      "evidence_view": {
+        "components": [
+          "currency",
+          "recommendation"
+        ],
+        "affected": [
+          "Place an order",
+          "Show recommendations"
+        ]
+      },
+      "impact_view": [
+        {
+          "fault": {
+            "target": "recommendation",
+            "effect": "hang",
+            "duration_s": 60.0
+          },
+          "takes_down": [
+            "Show recommendations"
+          ],
+          "tightest_promise_min": 480
+        },
+        {
+          "fault": {
+            "target": "currency",
+            "effect": "delay",
+            "delay_s": 0.2
+          },
+          "takes_down": [],
+          "tightest_promise_min": null
+        }
+      ]
+    }
+  ],
+  "promises": [
+    {
+      "test": "e3-08",
+      "function": "Record orders in accounting",
+      "within_s": 120,
+      "clock": "from the order's confirmation",
+      "frozen_s": 150.0,
+      "predicted": {
+        "late": "orders confirmed in the first 30 s of the freeze",
+        "late_share_of_freeze_orders": 0.2,
+        "lost": 0
+      }
+    }
+  ],
+  "functions": [
+    "Add to cart",
+    "Browse the shop",
+    "Place an order",
+    "Record orders in accounting",
+    "Screen orders for fraud",
+    "Show ads",
+    "Show recommendations",
+    "View a product",
+    "View cart"
+  ]
+}
