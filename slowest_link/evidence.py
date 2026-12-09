@@ -152,3 +152,70 @@ def record_need(conn: relate.Connection, function: str, component: str, test: st
         {"c": component, "f": function, "t": test},
     )
     return int(edges[0]["n"])
+
+
+def apply_invocations(
+    conn: relate.Connection,
+    invocations: Iterable[Any],
+    handling: Iterable[Mapping[str, str]],
+    observed_on: str,
+) -> dict[str, int]:
+    """Replace the operation-level calls (`INVOKES` edges) with these, each with how its caller handles it.
+
+    One edge per journey, caller, callee and operation: calls and steps per attempt from the traces; the caller's
+    timeout, what it does when the call fails (`fail` or `continue`) and what it waits for (`reply`, or `write` for a
+    message it only hands over) from `sources/call-handling.csv`, which cites the code each row comes from. Calls the
+    table does not name wait for the reply, with no timeout, and fail when it fails.
+    """
+    rules = list(handling)
+
+    def rule_for(caller: str, callee: str, operation: str) -> Mapping[str, str] | None:
+        for rule in rules:
+            if rule["caller"] == caller and rule["callee"] == callee and rule["operation"] in ("*", operation):
+                return rule
+        return None
+
+    conn.autocommit = False
+    conn.execute("MATCH ()-[r:INVOKES]->() DELETE r")
+    count = 0
+    for inv in invocations:
+        rule = rule_for(inv.caller, inv.callee, inv.operation)
+        timeout = rule.get("timeout_s") if rule else None
+        conn.execute(
+            f"MATCH (a:{COMPONENT} {{name: $caller}}), (b:{COMPONENT} {{name: $callee}}) "
+            "CREATE (a)-[:INVOKES {journey: $journey, function: $function, operation: $operation, mode: $mode, "
+            "calls: $calls, steps: $steps, timeout_s: $timeout, on_error: $on_error, waits_for: $waits_for, "
+            "handling: $why, observed_on: $on}]->(b)",
+            {
+                "caller": inv.caller,
+                "callee": inv.callee,
+                "journey": inv.journey,
+                "function": inv.function,
+                "operation": inv.operation,
+                "mode": inv.mode,
+                "calls": round(inv.calls_per_attempt, 3),
+                "steps": inv.steps_p95,
+                "timeout": float(timeout) if timeout else None,
+                "on_error": (rule or {}).get("on_error") or "fail",
+                "waits_for": (rule or {}).get("waits_for") or "reply",
+                "why": (rule or {}).get("evidence") or "",
+                "on": observed_on,
+            },
+        )
+        count += 1
+    conn.commit()
+    conn.autocommit = True
+    return {"invocations": count}
+
+
+def apply_baselines(conn: relate.Connection, baselines: Mapping[str, Mapping[str, Any]]) -> int:
+    """Set each function's measured journey and its healthy 95th-percentile latency (seconds).
+
+    baselines: function -> {"journey": prober journey, "p95_s": median of the baseline windows' p95, "windows": n}.
+    """
+    for function, row in baselines.items():
+        conn.execute(
+            "MATCH (f:Function {name: $f}) SET f.measured_journey = $j, f.baseline_p95_s = $p, f.baseline_windows = $n",
+            {"f": function, "j": row["journey"], "p": float(row["p95_s"]), "n": int(row["windows"])},
+        )
+    return len(baselines)

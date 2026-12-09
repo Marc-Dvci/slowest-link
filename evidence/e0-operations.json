@@ -1,0 +1,811 @@
+{
+  "invocations": [
+    {
+      "journey": "consumer:accounting",
+      "function": "Record orders in accounting",
+      "caller": "accounting",
+      "callee": "astronomy-db",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 78,
+      "calls_per_attempt": 1.013,
+      "steps_p95": 1
+    },
+    {
+      "journey": "consumer:accounting",
+      "function": "Record orders in accounting",
+      "caller": "accounting",
+      "callee": "kafka",
+      "operation": "consume",
+      "mode": "sync",
+      "attempts": 78,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "consumer:fraud-detection",
+      "function": "Screen orders for fraud",
+      "caller": "fraud-detection",
+      "callee": "flagd",
+      "operation": "ResolveInt",
+      "mode": "sync",
+      "attempts": 77,
+      "calls_per_attempt": 0.013,
+      "steps_p95": 0
+    },
+    {
+      "journey": "consumer:fraud-detection",
+      "function": "Screen orders for fraud",
+      "caller": "fraud-detection",
+      "callee": "kafka",
+      "operation": "consume",
+      "mode": "sync",
+      "attempts": 77,
+      "calls_per_attempt": 2.0,
+      "steps_p95": 2
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "cart",
+      "callee": "valkey-cart",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 3.91,
+      "steps_p95": 4
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "AddItem",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "GetCart",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "frontend",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/cart",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/products/[productId]/index",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_add_to_cart",
+      "function": "Add to cart",
+      "caller": "product-catalog",
+      "callee": "astronomy-db",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 89,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_browse_product",
+      "function": "View a product",
+      "caller": "frontend",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 369,
+      "calls_per_attempt": 0.992,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_browse_product",
+      "function": "View a product",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/products/[productId]/index",
+      "mode": "sync",
+      "attempts": 369,
+      "calls_per_attempt": 0.992,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_browse_product",
+      "function": "View a product",
+      "caller": "product-catalog",
+      "callee": "astronomy-db",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 369,
+      "calls_per_attempt": 0.992,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "cart",
+      "callee": "flagd",
+      "operation": "ResolveFloat",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "cart",
+      "callee": "valkey-cart",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 15.103,
+      "steps_p95": 19
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "cart",
+      "operation": "EmptyCart",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "cart",
+      "operation": "GetCart",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "currency",
+      "operation": "Convert",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 3.615,
+      "steps_p95": 5
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "email",
+      "operation": "/send_order_confirmation",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "kafka",
+      "operation": "produce",
+      "mode": "async",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "payment",
+      "operation": "Charge",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 2.615,
+      "steps_p95": 4
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "shipping",
+      "operation": "/get-quote",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "shipping",
+      "operation": "/ship-order",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "AddItem",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 3.026,
+      "steps_p95": 4
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "GetCart",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 3.026,
+      "steps_p95": 4
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "checkout",
+      "operation": "PlaceOrder",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 5.641,
+      "steps_p95": 5
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/cart",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 3.026,
+      "steps_p95": 4
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/checkout",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/products/[productId]/index",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 3.026,
+      "steps_p95": 4
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "product-catalog",
+      "callee": "astronomy-db",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 8.256,
+      "steps_p95": 9
+    },
+    {
+      "journey": "user_checkout_multi",
+      "function": "Place an order",
+      "caller": "shipping",
+      "callee": "quote",
+      "operation": "/getquote",
+      "mode": "sync",
+      "attempts": 39,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "cart",
+      "callee": "flagd",
+      "operation": "ResolveFloat",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "cart",
+      "callee": "valkey-cart",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 7.0,
+      "steps_p95": 7
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "cart",
+      "operation": "EmptyCart",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "cart",
+      "operation": "GetCart",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "currency",
+      "operation": "Convert",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 2.0,
+      "steps_p95": 2
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "email",
+      "operation": "/send_order_confirmation",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "kafka",
+      "operation": "produce",
+      "mode": "async",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "payment",
+      "operation": "Charge",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "shipping",
+      "operation": "/get-quote",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "checkout",
+      "callee": "shipping",
+      "operation": "/ship-order",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "AddItem",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "GetCart",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "checkout",
+      "operation": "PlaceOrder",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 2.0,
+      "steps_p95": 2
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/cart",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/checkout",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/products/[productId]/index",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "payment",
+      "callee": "flagd",
+      "operation": "ResolveBoolean",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 0.036,
+      "steps_p95": 0
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "payment",
+      "callee": "flagd",
+      "operation": "ResolveFloat",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 0.036,
+      "steps_p95": 0
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "product-catalog",
+      "callee": "astronomy-db",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 3.0,
+      "steps_p95": 3
+    },
+    {
+      "journey": "user_checkout_single",
+      "function": "Place an order",
+      "caller": "shipping",
+      "callee": "quote",
+      "operation": "/getquote",
+      "mode": "sync",
+      "attempts": 28,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_ads",
+      "function": "Show ads",
+      "caller": "ad",
+      "callee": "flagd",
+      "operation": "ResolveBoolean",
+      "mode": "sync",
+      "attempts": 122,
+      "calls_per_attempt": 0.025,
+      "steps_p95": 0
+    },
+    {
+      "journey": "user_get_ads",
+      "function": "Show ads",
+      "caller": "frontend",
+      "callee": "ad",
+      "operation": "GetAds",
+      "mode": "sync",
+      "attempts": 122,
+      "calls_per_attempt": 0.992,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_ads",
+      "function": "Show ads",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/data",
+      "mode": "sync",
+      "attempts": 122,
+      "calls_per_attempt": 0.992,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_ads",
+      "function": "Show ads",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "GET",
+      "mode": "sync",
+      "attempts": 122,
+      "calls_per_attempt": 0.992,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_recommendations",
+      "function": "Show recommendations",
+      "caller": "frontend",
+      "callee": "product-catalog",
+      "operation": "GetProduct",
+      "mode": "sync",
+      "attempts": 90,
+      "calls_per_attempt": 3.956,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_recommendations",
+      "function": "Show recommendations",
+      "caller": "frontend",
+      "callee": "recommendation",
+      "operation": "ListRecommendations",
+      "mode": "sync",
+      "attempts": 90,
+      "calls_per_attempt": 0.956,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_recommendations",
+      "function": "Show recommendations",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/recommendations",
+      "mode": "sync",
+      "attempts": 90,
+      "calls_per_attempt": 0.989,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_get_recommendations",
+      "function": "Show recommendations",
+      "caller": "product-catalog",
+      "callee": "astronomy-db",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 90,
+      "calls_per_attempt": 4.944,
+      "steps_p95": 2
+    },
+    {
+      "journey": "user_get_recommendations",
+      "function": "Show recommendations",
+      "caller": "recommendation",
+      "callee": "product-catalog",
+      "operation": "ListProducts",
+      "mode": "sync",
+      "attempts": 90,
+      "calls_per_attempt": 0.956,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_index",
+      "function": "Browse the shop",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/",
+      "mode": "sync",
+      "attempts": 25,
+      "calls_per_attempt": 0.96,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_session_start",
+      "function": "Browse the shop",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/",
+      "mode": "sync",
+      "attempts": 18,
+      "calls_per_attempt": 0.778,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_view_cart",
+      "function": "View cart",
+      "caller": "cart",
+      "callee": "valkey-cart",
+      "operation": "query",
+      "mode": "sync",
+      "attempts": 102,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_view_cart",
+      "function": "View cart",
+      "caller": "frontend",
+      "callee": "cart",
+      "operation": "GetCart",
+      "mode": "sync",
+      "attempts": 102,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    },
+    {
+      "journey": "user_view_cart",
+      "function": "View cart",
+      "caller": "frontend-proxy",
+      "callee": "frontend",
+      "operation": "/api/cart",
+      "mode": "sync",
+      "attempts": 102,
+      "calls_per_attempt": 1.0,
+      "steps_p95": 1
+    }
+  ],
+  "baselines": {
+    "Add to cart": {
+      "journey": "user_add_to_cart",
+      "p95_s": 0.037,
+      "windows": 34
+    },
+    "View a product": {
+      "journey": "user_browse_product",
+      "p95_s": 0.022,
+      "windows": 34
+    },
+    "Place an order": {
+      "journey": "user_checkout_single",
+      "p95_s": 0.074,
+      "windows": 34
+    },
+    "Show ads": {
+      "journey": "user_get_ads",
+      "p95_s": 0.033,
+      "windows": 34
+    },
+    "Show recommendations": {
+      "journey": "user_get_recommendations",
+      "p95_s": 0.039,
+      "windows": 34
+    },
+    "Browse the shop": {
+      "journey": "user_index",
+      "p95_s": 0.02,
+      "windows": 34
+    },
+    "View cart": {
+      "journey": "user_view_cart",
+      "p95_s": 0.019,
+      "windows": 34
+    }
+  }
+}

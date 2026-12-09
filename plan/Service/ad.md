@@ -15,4 +15,16 @@ CALLS:
     protocol: gRPC
     source: published architecture
     target: "[[Service/flagd]]"
+INVOKES:
+  - calls: 0.025
+    function: Show ads
+    handling: ""
+    journey: user_get_ads
+    mode: sync
+    observed_on: 2026-11-14
+    on_error: fail
+    operation: ResolveBoolean
+    steps: 0
+    target: "[[Service/flagd]]"
+    waits_for: reply
 ---

@@ -1,0 +1,136 @@
+{
+  "protocol": "experiments/PROTOCOL.md, section E3",
+  "tests": [
+    {
+      "id": "e3-01",
+      "class": "slow dependency",
+      "title": "currency answers 200 ms late",
+      "why": "Checkout converts twice per order, one call after the other (traces). 2 x 200 ms keeps an order under 1 s.",
+      "steps": [{"at": 0, "do": "delay", "target": "currency", "ms": 200}, {"at": 60, "do": "undelay", "target": "currency"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "currency", "effect": "delay", "delay_s": 0.2}]}]
+    },
+    {
+      "id": "e3-02",
+      "class": "slow dependency",
+      "title": "currency answers 800 ms late",
+      "why": "The same two conversions: 2 x 800 ms puts an order above 1 s.",
+      "steps": [{"at": 0, "do": "delay", "target": "currency", "ms": 800}, {"at": 60, "do": "undelay", "target": "currency"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "currency", "effect": "delay", "delay_s": 0.8}]}]
+    },
+    {
+      "id": "e3-03",
+      "class": "slow dependency",
+      "title": "cart answers 110 ms late",
+      "why": "Viewing the cart is 2 steps on cart, adding to it 6, placing an order 12 (traces): only the order crosses 1 s.",
+      "steps": [{"at": 0, "do": "delay", "target": "cart", "ms": 110}, {"at": 60, "do": "undelay", "target": "cart"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "cart", "effect": "delay", "delay_s": 0.11}]}]
+    },
+    {
+      "id": "e3-04",
+      "class": "slow dependency",
+      "title": "kafka answers 2 s late",
+      "why": "Checkout waits only until its message is written (acks off, producer.go:49); the consumers read 2 s late, well within the back-office check.",
+      "poll_ledger": true,
+      "steps": [{"at": 0, "do": "delay", "target": "kafka", "ms": 2000}, {"at": 60, "do": "undelay", "target": "kafka"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "kafka", "effect": "delay", "delay_s": 2.0}]}]
+    },
+    {
+      "id": "e3-05",
+      "class": "fallback",
+      "title": "email frozen",
+      "why": "Checkout gives email 1 s, then places the order without the confirmation (main.go:77, :411): every order takes over 1 s.",
+      "steps": [{"at": 0, "do": "freeze", "target": "email"}, {"at": 60, "do": "thaw", "target": "email"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "email", "effect": "hang", "duration_s": 60}]}]
+    },
+    {
+      "id": "e3-06",
+      "class": "fallback",
+      "title": "ad frozen",
+      "why": "Only the ads call reaches ad, and the frontend sets no deadline: ads wait until the client gives up, pages do not.",
+      "steps": [{"at": 0, "do": "freeze", "target": "ad"}, {"at": 60, "do": "thaw", "target": "ad"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "ad", "effect": "hang", "duration_s": 60}]}]
+    },
+    {
+      "id": "e3-07",
+      "class": "fallback",
+      "title": "recommendation frozen",
+      "why": "Only the recommendations call reaches recommendation; product pages do not call it.",
+      "steps": [{"at": 0, "do": "freeze", "target": "recommendation"}, {"at": 60, "do": "thaw", "target": "recommendation"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "recommendation", "effect": "hang", "duration_s": 60}]}]
+    },
+    {
+      "id": "e3-08",
+      "class": "delayed queue",
+      "title": "accounting frozen for 150 s",
+      "why": "Orders wait in kafka until accounting thaws, then reach the ledger. Against a 120 s recording promise, orders confirmed in the first 30 s of the freeze are late.",
+      "poll_ledger": true,
+      "promise": {"function": "Record orders in accounting", "within_s": 120, "clock": "from the order's confirmation"},
+      "steps": [{"at": 0, "do": "freeze", "target": "accounting"}, {"at": 150, "do": "thaw", "target": "accounting"}],
+      "windows": [{"name": "fault", "from": 0, "to": 150, "faults": [{"target": "accounting", "effect": "hang", "duration_s": 150}]}]
+    },
+    {
+      "id": "e3-09",
+      "class": "delayed queue",
+      "title": "fraud-detection frozen for 60 s",
+      "why": "Orders wait in kafka until fraud-detection thaws, then are screened.",
+      "steps": [{"at": 0, "do": "freeze", "target": "fraud-detection"}, {"at": 60, "do": "thaw", "target": "fraud-detection"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "fraud-detection", "effect": "hang", "duration_s": 60}]}]
+    },
+    {
+      "id": "e3-10",
+      "class": "partial errors",
+      "title": "1 charge in 10 fails",
+      "why": "payment fails 10% of Charge calls at once (charge.js); checkout fails with it: 10 more points of failed orders, under the 20-point bar.",
+      "steps": [{"at": 0, "do": "flag", "flag": "paymentFailure", "variant": "10%"}, {"at": 60, "do": "unflag", "flag": "paymentFailure"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "payment", "effect": "errors", "share": 0.1, "operations": ["Charge"]}]}]
+    },
+    {
+      "id": "e3-11",
+      "class": "partial errors",
+      "title": "half the charges fail",
+      "why": "The same fault at 50%.",
+      "steps": [{"at": 0, "do": "flag", "flag": "paymentFailure", "variant": "50%"}, {"at": 60, "do": "unflag", "flag": "paymentFailure"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "payment", "effect": "errors", "share": 0.5, "operations": ["Charge"]}]}]
+    },
+    {
+      "id": "e3-12",
+      "class": "partial errors",
+      "title": "1 EmptyCart in 4 hangs",
+      "why": "cartFailure sends EmptyCart to a store that does not answer (CartService.cs:85); only checkout calls EmptyCart.",
+      "steps": [{"at": 0, "do": "flag", "flag": "cartFailure", "variant": "25%"}, {"at": 60, "do": "unflag", "flag": "cartFailure"}],
+      "windows": [{"name": "fault", "from": 0, "to": 60, "faults": [{"target": "cart", "effect": "partial_hang", "share": 0.25, "operations": ["EmptyCart"]}]}]
+    },
+    {
+      "id": "e3-13",
+      "class": "restore order",
+      "title": "currency 200 ms late and recommendation frozen; currency repaired first",
+      "why": "The current view's order: it reaches Place an order through currency. The recommendation stays frozen a minute longer.",
+      "steps": [
+        {"at": 0, "do": "delay", "target": "currency", "ms": 200},
+        {"at": 0, "do": "freeze", "target": "recommendation"},
+        {"at": 60, "do": "undelay", "target": "currency"},
+        {"at": 120, "do": "thaw", "target": "recommendation"}
+      ],
+      "windows": [
+        {"name": "both faults", "from": 0, "to": 60, "faults": [{"target": "currency", "effect": "delay", "delay_s": 0.2}, {"target": "recommendation", "effect": "hang", "duration_s": 120}]},
+        {"name": "after the first repair", "from": 60, "to": 120, "faults": [{"target": "recommendation", "effect": "hang", "duration_s": 120}]}
+      ]
+    },
+    {
+      "id": "e3-14",
+      "class": "restore order",
+      "title": "currency 200 ms late and recommendation frozen; recommendation repaired first",
+      "why": "The impact view's order: the frozen recommendation is the only fault that takes a function down.",
+      "steps": [
+        {"at": 0, "do": "delay", "target": "currency", "ms": 200},
+        {"at": 0, "do": "freeze", "target": "recommendation"},
+        {"at": 60, "do": "thaw", "target": "recommendation"},
+        {"at": 120, "do": "undelay", "target": "currency"}
+      ],
+      "windows": [
+        {"name": "both faults", "from": 0, "to": 60, "faults": [{"target": "currency", "effect": "delay", "delay_s": 0.2}, {"target": "recommendation", "effect": "hang", "duration_s": 60}]},
+        {"name": "after the first repair", "from": 60, "to": 120, "faults": [{"target": "currency", "effect": "delay", "delay_s": 0.2}]}
+      ]
+    }
+  ]
+}

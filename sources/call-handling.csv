@@ -1,0 +1,5 @@
+caller,callee,operation,timeout_s,on_error,waits_for,evidence
+checkout,email,*,1,continue,reply,"src/checkout/main.go:77 sets emailRequestTimeout to 1 s; main.go:411 logs a failed confirmation and places the order anyway"
+checkout,cart,EmptyCart,,continue,reply,"src/checkout/main.go:381 drops the error of emptyUserCart, but still waits for the call"
+checkout,kafka,produce,,continue,write,"src/checkout/kafka/producer.go:49 sets RequiredAcks to NoResponse; main.go:666 waits until the message is written, not for the broker's answer"
+fraud-detection,flagd,*,,continue,reply,"stop test 2026-11-14 stop:flagd: Screen orders for fraud kept working"

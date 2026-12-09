@@ -21,4 +21,16 @@ CALLS:
     protocol: gRPC
     source: published architecture
     target: "[[Service/product-catalog]]"
+INVOKES:
+  - calls: 0.956
+    function: Show recommendations
+    handling: ""
+    journey: user_get_recommendations
+    mode: sync
+    observed_on: 2026-11-14
+    on_error: fail
+    operation: ListProducts
+    steps: 1
+    target: "[[Service/product-catalog]]"
+    waits_for: reply
 ---

@@ -2,6 +2,7 @@
 
 seed           build the plan vault from sources/
 import-traces  add the calls seen in exported traces to the plan
+import-operations  add each journey's operation-level calls, and its healthy latency, to the plan
 check          run every check and print the findings
 explain        show one function's dependencies, slowest link and restore chain in each view
 whatif         read an outage notice and list the promises it breaks, with a restore order
@@ -29,8 +30,17 @@ from pathlib import Path
 from typing import Any
 
 from slowest_link import checks, guard, report, scoring, whatif
-from slowest_link.evidence import import_derivation, plan_maps, record_need, record_survival, record_test
+from slowest_link.evidence import (
+    apply_baselines,
+    apply_invocations,
+    import_derivation,
+    plan_maps,
+    record_need,
+    record_survival,
+    record_test,
+)
 from slowest_link.export import export_cypher
+from slowest_link.operations import derive_operations
 from slowest_link.seed import seed
 from slowest_link.store import open_store, rows
 from slowest_link.traces import derive_calls
@@ -71,6 +81,46 @@ def cmd_import_traces(a: argparse.Namespace) -> int:
         counts = import_derivation(conn, derivation, a.date)
     if a.summary:
         a.summary.write_text(json.dumps(derivation.to_dict(), indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(counts))
+    return 0
+
+
+def baselines_from_run(conn: Any, run: Path) -> dict[str, dict[str, Any]]:
+    """Each probed function's healthy 95th-percentile latency: the median over a run's baseline windows."""
+    journey_to_function, _, _ = plan_maps(conn)
+    records, timeline, _ = load_run(run)
+    result: dict[str, dict[str, Any]] = {}
+    for journey in sorted(PROBED):
+        values = [
+            w.p95_s
+            for t in timeline
+            if (w := scoring.window(records, journey, float(t["t_baseline"]), float(t["t_fault"]))).p95_s is not None
+        ]
+        if values:
+            values.sort()
+            mid = len(values) // 2
+            median = values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+            result[journey_to_function[journey]] = {
+                "journey": journey,
+                "p95_s": round(median, 3),
+                "windows": len(values),
+            }
+    return result
+
+
+def cmd_import_operations(a: argparse.Namespace) -> int:
+    traces = load_traces(a.traces)
+    with a.handling.open(encoding="utf-8", newline="") as handle:
+        handling = list(csv.DictReader(handle))
+    with open_store(a.vault) as conn:
+        journey_to_function, consumer_function, components = plan_maps(conn)
+        invocations = derive_operations(traces, journey_to_function, consumer_function, components)
+        counts = apply_invocations(conn, invocations, handling, a.date)
+        baselines = baselines_from_run(conn, a.run_dir)
+        counts["baselines"] = apply_baselines(conn, baselines)
+    if a.summary:
+        summary = {"invocations": [i.to_dict() for i in invocations], "baselines": baselines}
+        a.summary.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(counts))
     return 0
 
@@ -322,6 +372,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--date", required=True, help="the day the traces were recorded, YYYY-MM-DD")
     s.add_argument("--summary", type=Path, help="write the derived calls and counts to this JSON file")
     s.set_defaults(run=cmd_import_traces)
+
+    s = sub.add_parser("import-operations", help="add each journey's operation-level calls and baselines to the plan")
+    s.add_argument("--traces", type=Path, default=ROOT / "evidence" / "e0-traces")
+    s.add_argument("--handling", type=Path, default=ROOT / "sources" / "call-handling.csv")
+    s.add_argument("--run", dest="run_dir", type=Path, default=ROOT / "evidence" / "e1e2")
+    s.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
+    s.add_argument("--date", required=True, help="the day the traces were recorded, YYYY-MM-DD")
+    s.add_argument("--summary", type=Path, help="write the operations and baselines to this JSON file")
+    s.set_defaults(run=cmd_import_operations)
 
     s = sub.add_parser("check", help="run every check and print the findings")
     s.add_argument("--vault", type=Path, default=DEFAULT_VAULT)

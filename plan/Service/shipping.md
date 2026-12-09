@@ -21,4 +21,27 @@ CALLS:
     protocol: HTTP
     source: published architecture
     target: "[[Service/quote]]"
+INVOKES:
+  - calls: 1.0
+    function: Place an order
+    handling: ""
+    journey: user_checkout_multi
+    mode: sync
+    observed_on: 2026-11-14
+    on_error: fail
+    operation: /getquote
+    steps: 1
+    target: "[[Service/quote]]"
+    waits_for: reply
+  - calls: 1.0
+    function: Place an order
+    handling: ""
+    journey: user_checkout_single
+    mode: sync
+    observed_on: 2026-11-14
+    on_error: fail
+    operation: /getquote
+    steps: 1
+    target: "[[Service/quote]]"
+    waits_for: reply
 ---

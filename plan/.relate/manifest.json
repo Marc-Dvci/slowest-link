@@ -1,10 +1,10 @@
 {
   "codec": "markdown",
-  "checkpoint_lsn": 40,
-  "commit_ts": 42,
+  "checkpoint_lsn": 48,
+  "commit_ts": 50,
   "value_encoding": 2,
   "next_node_id": 64,
-  "next_rel_id": 107,
+  "next_rel_id": 177,
   "indexes": [
     {
       "name": "component_text",
@@ -90,6 +90,7 @@
       "CALLS",
       "ENTERS",
       "EXERCISED",
+      "INVOKES",
       "USES"
     ],
     "raw_files": [],
@@ -108,19 +109,19 @@
       "mtime": 1794692329666842500
     },
     "Function/Add to cart.md": {
-      "len": 318,
-      "crc": 1484276791,
-      "mtime": 1794692329666842500
+      "len": 396,
+      "crc": 837269667,
+      "mtime": 1796856759987225700
     },
     "Function/Browse the shop.md": {
-      "len": 282,
-      "crc": 1653691358,
-      "mtime": 1794692329668346700
+      "len": 353,
+      "crc": 879425724,
+      "mtime": 1796856759990229800
     },
     "Function/Place an order.md": {
-      "len": 449,
-      "crc": 4205143482,
-      "mtime": 1794692329668346700
+      "len": 531,
+      "crc": 1290915903,
+      "mtime": 1796856759991231600
     },
     "Function/Record orders in accounting.md": {
       "len": 265,
@@ -133,24 +134,24 @@
       "mtime": 1794692329669863100
     },
     "Function/Show ads.md": {
-      "len": 271,
-      "crc": 60140086,
-      "mtime": 1794692329669863100
+      "len": 345,
+      "crc": 698158081,
+      "mtime": 1796856759993740000
     },
     "Function/Show recommendations.md": {
-      "len": 311,
-      "crc": 985825290,
-      "mtime": 1794692329669863100
+      "len": 397,
+      "crc": 891823202,
+      "mtime": 1796856759996739700
     },
     "Function/View a product.md": {
-      "len": 295,
-      "crc": 1238442601,
-      "mtime": 1794692329670871000
+      "len": 376,
+      "crc": 4077580097,
+      "mtime": 1796856759998740400
     },
     "Function/View cart.md": {
-      "len": 268,
-      "crc": 4275161556,
-      "mtime": 1794692329671376900
+      "len": 344,
+      "crc": 4093997717,
+      "mtime": 1796856760001243000
     },
     "Queue/kafka.md": {
       "len": 161,
@@ -158,24 +159,24 @@
       "mtime": 1794692329672386600
     },
     "Service/accounting.md": {
-      "len": 623,
-      "crc": 641076950,
-      "mtime": 1794692329673387900
+      "len": 1155,
+      "crc": 363684503,
+      "mtime": 1796856760003288700
     },
     "Service/ad.md": {
-      "len": 335,
-      "crc": 989572056,
-      "mtime": 1794692329673387900
+      "len": 585,
+      "crc": 965537518,
+      "mtime": 1796856760004292900
     },
     "Service/cart.md": {
-      "len": 626,
-      "crc": 2188837664,
-      "mtime": 1794692329673387900
+      "len": 2130,
+      "crc": 2955306357,
+      "mtime": 1796856760006292200
     },
     "Service/checkout.md": {
-      "len": 2050,
-      "crc": 554775694,
-      "mtime": 1794692329674387100
+      "len": 7328,
+      "crc": 1037613746,
+      "mtime": 1796856760007294500
     },
     "Service/currency.md": {
       "len": 143,
@@ -198,19 +199,19 @@
       "mtime": 1794692329675387200
     },
     "Service/fraud-detection.md": {
-      "len": 705,
-      "crc": 499699405,
-      "mtime": 1794692329676386900
+      "len": 1308,
+      "crc": 3645101055,
+      "mtime": 1796856760008292800
     },
     "Service/frontend-proxy.md": {
-      "len": 981,
-      "crc": 2687810268,
-      "mtime": 1794692329676386900
+      "len": 4802,
+      "crc": 90392405,
+      "mtime": 1796856760009294600
     },
     "Service/frontend.md": {
-      "len": 1685,
-      "crc": 1385163920,
-      "mtime": 1794692329676386900
+      "len": 5706,
+      "crc": 481538244,
+      "mtime": 1796856760010797600
     },
     "Service/image-provider.md": {
       "len": 126,
@@ -218,14 +219,14 @@
       "mtime": 1794692329677386200
     },
     "Service/payment.md": {
-      "len": 356,
-      "crc": 2298460922,
-      "mtime": 1794692329677386200
+      "len": 873,
+      "crc": 3957068300,
+      "mtime": 1796856760012802200
     },
     "Service/product-catalog.md": {
-      "len": 604,
-      "crc": 1131901683,
-      "mtime": 1794692329678386700
+      "len": 1887,
+      "crc": 768392118,
+      "mtime": 1796856760013918400
     },
     "Service/quote.md": {
       "len": 128,
@@ -233,14 +234,14 @@
       "mtime": 1794692329678386700
     },
     "Service/recommendation.md": {
-      "len": 529,
-      "crc": 3657003384,
-      "mtime": 1794692329679390100
+      "len": 811,
+      "crc": 559943821,
+      "mtime": 1796856760014917300
     },
     "Service/shipping.md": {
-      "len": 512,
-      "crc": 2397600263,
-      "mtime": 1794692329679390100
+      "len": 1016,
+      "crc": 3181935247,
+      "mtime": 1796856760015918000
     },
     "Test/2026-11-14 flag_adFailure.md": {
       "len": 409,
@@ -519,9 +520,18 @@
     "Function/View cart\u0001USES\u0001Service/frontend-proxy\u0001{}": 14,
     "Service/accounting\u0001CALLS\u0001Datastore/astronomy-db\u0001{\"calls\":79,\"declared\":true,\"journeys\":[\"Record orders in accounting\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"\",\"source\":\"published architecture\"}": 71,
     "Service/accounting\u0001CALLS\u0001Queue/kafka\u0001{\"calls\":78,\"declared\":true,\"journeys\":[\"Record orders in accounting\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"TCP\",\"source\":\"published architecture\"}": 72,
+    "Service/accounting\u0001INVOKES\u0001Datastore/astronomy-db\u0001{\"calls\":1.013,\"function\":\"Record orders in accounting\",\"handling\":\"\",\"journey\":\"consumer:accounting\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":1,\"waits_for\":\"reply\"}": 107,
+    "Service/accounting\u0001INVOKES\u0001Queue/kafka\u0001{\"calls\":1.0,\"function\":\"Record orders in accounting\",\"handling\":\"\",\"journey\":\"consumer:accounting\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"consume\",\"steps\":1,\"waits_for\":\"reply\"}": 108,
     "Service/ad\u0001CALLS\u0001Service/flagd\u0001{\"calls\":6,\"declared\":true,\"journeys\":[\"Show ads\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 39,
+    "Service/ad\u0001INVOKES\u0001Service/flagd\u0001{\"calls\":0.025,\"function\":\"Show ads\",\"handling\":\"\",\"journey\":\"user_get_ads\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ResolveBoolean\",\"steps\":0,\"waits_for\":\"reply\"}": 163,
     "Service/cart\u0001CALLS\u0001Datastore/valkey-cart\u0001{\"calls\":1235,\"declared\":true,\"journeys\":[\"Add to cart\",\"Place an order\",\"View cart\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"\",\"source\":\"published architecture\"}": 46,
     "Service/cart\u0001CALLS\u0001Service/flagd\u0001{\"calls\":201,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 47,
+    "Service/cart\u0001INVOKES\u0001Datastore/valkey-cart\u0001{\"calls\":1.0,\"function\":\"View cart\",\"handling\":\"\",\"journey\":\"user_view_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":1,\"waits_for\":\"reply\"}": 174,
+    "Service/cart\u0001INVOKES\u0001Datastore/valkey-cart\u0001{\"calls\":15.103,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":19,\"waits_for\":\"reply\"}": 122,
+    "Service/cart\u0001INVOKES\u0001Datastore/valkey-cart\u0001{\"calls\":3.91,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":4,\"waits_for\":\"reply\"}": 111,
+    "Service/cart\u0001INVOKES\u0001Datastore/valkey-cart\u0001{\"calls\":7.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":7,\"waits_for\":\"reply\"}": 142,
+    "Service/cart\u0001INVOKES\u0001Service/flagd\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ResolveFloat\",\"steps\":1,\"waits_for\":\"reply\"}": 121,
+    "Service/cart\u0001INVOKES\u0001Service/flagd\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ResolveFloat\",\"steps\":1,\"waits_for\":\"reply\"}": 141,
     "Service/checkout\u0001CALLS\u0001Queue/kafka\u0001{\"calls\":67,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"async\",\"need_tests\":[\"2026-11-14 stop:kafka\"],\"needed_by\":[\"Place an order\"],\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"TCP\",\"source\":\"published architecture\"}": 50,
     "Service/checkout\u0001CALLS\u0001Service/cart\u0001{\"calls\":134,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 45,
     "Service/checkout\u0001CALLS\u0001Service/currency\u0001{\"calls\":197,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 44,
@@ -530,9 +540,29 @@
     "Service/checkout\u0001CALLS\u0001Service/payment\u0001{\"calls\":67,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 48,
     "Service/checkout\u0001CALLS\u0001Service/product-catalog\u0001{\"calls\":130,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 51,
     "Service/checkout\u0001CALLS\u0001Service/shipping\u0001{\"calls\":268,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"HTTP\",\"source\":\"published architecture\"}": 52,
+    "Service/checkout\u0001INVOKES\u0001Queue/kafka\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"src/checkout/kafka/producer.go:49 sets RequiredAcks to NoResponse; main.go:666 waits until the message is written, not for the broker's answer\",\"journey\":\"user_checkout_multi\",\"mode\":\"async\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"produce\",\"steps\":1,\"waits_for\":\"write\"}": 127,
+    "Service/checkout\u0001INVOKES\u0001Queue/kafka\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"src/checkout/kafka/producer.go:49 sets RequiredAcks to NoResponse; main.go:666 waits until the message is written, not for the broker's answer\",\"journey\":\"user_checkout_single\",\"mode\":\"async\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"produce\",\"steps\":1,\"waits_for\":\"write\"}": 147,
+    "Service/checkout\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetCart\",\"steps\":1,\"waits_for\":\"reply\"}": 124,
+    "Service/checkout\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetCart\",\"steps\":1,\"waits_for\":\"reply\"}": 144,
+    "Service/checkout\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"src/checkout/main.go:381 drops the error of emptyUserCart, but still waits for the call\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"EmptyCart\",\"steps\":1,\"waits_for\":\"reply\"}": 123,
+    "Service/checkout\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"src/checkout/main.go:381 drops the error of emptyUserCart, but still waits for the call\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"EmptyCart\",\"steps\":1,\"waits_for\":\"reply\"}": 143,
+    "Service/checkout\u0001INVOKES\u0001Service/currency\u0001{\"calls\":2.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"Convert\",\"steps\":2,\"waits_for\":\"reply\"}": 145,
+    "Service/checkout\u0001INVOKES\u0001Service/currency\u0001{\"calls\":3.615,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"Convert\",\"steps\":5,\"waits_for\":\"reply\"}": 125,
+    "Service/checkout\u0001INVOKES\u0001Service/email\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"src/checkout/main.go:77 sets emailRequestTimeout to 1 s; main.go:411 logs a failed confirmation and places the order anyway\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"/send_order_confirmation\",\"steps\":1,\"timeout_s\":1.0,\"waits_for\":\"reply\"}": 126,
+    "Service/checkout\u0001INVOKES\u0001Service/email\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"src/checkout/main.go:77 sets emailRequestTimeout to 1 s; main.go:411 logs a failed confirmation and places the order anyway\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"/send_order_confirmation\",\"steps\":1,\"timeout_s\":1.0,\"waits_for\":\"reply\"}": 146,
+    "Service/checkout\u0001INVOKES\u0001Service/payment\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"Charge\",\"steps\":1,\"waits_for\":\"reply\"}": 128,
+    "Service/checkout\u0001INVOKES\u0001Service/payment\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"Charge\",\"steps\":1,\"waits_for\":\"reply\"}": 148,
+    "Service/checkout\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":1,\"waits_for\":\"reply\"}": 149,
+    "Service/checkout\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":2.615,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":4,\"waits_for\":\"reply\"}": 129,
+    "Service/checkout\u0001INVOKES\u0001Service/shipping\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/get-quote\",\"steps\":1,\"waits_for\":\"reply\"}": 130,
+    "Service/checkout\u0001INVOKES\u0001Service/shipping\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/ship-order\",\"steps\":1,\"waits_for\":\"reply\"}": 131,
+    "Service/checkout\u0001INVOKES\u0001Service/shipping\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/get-quote\",\"steps\":1,\"waits_for\":\"reply\"}": 150,
+    "Service/checkout\u0001INVOKES\u0001Service/shipping\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/ship-order\",\"steps\":1,\"waits_for\":\"reply\"}": 151,
     "Service/email\u0001CALLS\u0001Service/flagd\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 42,
     "Service/fraud-detection\u0001CALLS\u0001Queue/kafka\u0001{\"calls\":154,\"declared\":true,\"journeys\":[\"Screen orders for fraud\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"TCP\",\"source\":\"published architecture\"}": 67,
     "Service/fraud-detection\u0001CALLS\u0001Service/flagd\u0001{\"calls\":2,\"declared\":true,\"journeys\":[\"Screen orders for fraud\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\",\"survival_tests\":[\"2026-11-14 stop:flagd\"],\"survives_without\":[\"Screen orders for fraud\"]}": 54,
+    "Service/fraud-detection\u0001INVOKES\u0001Queue/kafka\u0001{\"calls\":2.0,\"function\":\"Screen orders for fraud\",\"handling\":\"\",\"journey\":\"consumer:fraud-detection\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"consume\",\"steps\":2,\"waits_for\":\"reply\"}": 110,
+    "Service/fraud-detection\u0001INVOKES\u0001Service/flagd\u0001{\"calls\":0.013,\"function\":\"Screen orders for fraud\",\"handling\":\"stop test 2026-11-14 stop:flagd: Screen orders for fraud kept working\",\"journey\":\"consumer:fraud-detection\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"continue\",\"operation\":\"ResolveInt\",\"steps\":0,\"waits_for\":\"reply\"}": 109,
     "Service/frontend\u0001CALLS\u0001Service/ad\u0001{\"calls\":242,\"declared\":true,\"journeys\":[\"Show ads\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 55,
     "Service/frontend\u0001CALLS\u0001Service/cart\u0001{\"calls\":1140,\"declared\":true,\"journeys\":[\"Add to cart\",\"Place an order\",\"View cart\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 56,
     "Service/frontend\u0001CALLS\u0001Service/checkout\u0001{\"calls\":134,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 58,
@@ -540,17 +570,58 @@
     "Service/frontend\u0001CALLS\u0001Service/product-catalog\u0001{\"calls\":2172,\"declared\":true,\"journeys\":[\"Add to cart\",\"Place an order\",\"Show recommendations\",\"View a product\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 60,
     "Service/frontend\u0001CALLS\u0001Service/recommendation\u0001{\"calls\":175,\"declared\":true,\"journeys\":[\"Show recommendations\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 61,
     "Service/frontend\u0001CALLS\u0001Service/shipping\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"HTTP\",\"source\":\"published architecture\"}": 59,
+    "Service/frontend\u0001INVOKES\u0001Service/ad\u0001{\"calls\":0.992,\"function\":\"Show ads\",\"handling\":\"\",\"journey\":\"user_get_ads\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetAds\",\"steps\":1,\"waits_for\":\"reply\"}": 164,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":0.989,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"AddItem\",\"steps\":1,\"waits_for\":\"reply\"}": 112,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":0.989,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetCart\",\"steps\":1,\"waits_for\":\"reply\"}": 113,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"AddItem\",\"steps\":1,\"waits_for\":\"reply\"}": 152,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetCart\",\"steps\":1,\"waits_for\":\"reply\"}": 153,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":1.0,\"function\":\"View cart\",\"handling\":\"\",\"journey\":\"user_view_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetCart\",\"steps\":1,\"waits_for\":\"reply\"}": 175,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":3.026,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"AddItem\",\"steps\":4,\"waits_for\":\"reply\"}": 132,
+    "Service/frontend\u0001INVOKES\u0001Service/cart\u0001{\"calls\":3.026,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetCart\",\"steps\":4,\"waits_for\":\"reply\"}": 133,
+    "Service/frontend\u0001INVOKES\u0001Service/checkout\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"PlaceOrder\",\"steps\":1,\"waits_for\":\"reply\"}": 134,
+    "Service/frontend\u0001INVOKES\u0001Service/checkout\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"PlaceOrder\",\"steps\":1,\"waits_for\":\"reply\"}": 154,
+    "Service/frontend\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":0.989,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":1,\"waits_for\":\"reply\"}": 114,
+    "Service/frontend\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":0.992,\"function\":\"View a product\",\"handling\":\"\",\"journey\":\"user_browse_product\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":1,\"waits_for\":\"reply\"}": 118,
+    "Service/frontend\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":2.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":2,\"waits_for\":\"reply\"}": 155,
+    "Service/frontend\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":3.956,\"function\":\"Show recommendations\",\"handling\":\"\",\"journey\":\"user_get_recommendations\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":1,\"waits_for\":\"reply\"}": 167,
+    "Service/frontend\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":5.641,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GetProduct\",\"steps\":5,\"waits_for\":\"reply\"}": 135,
+    "Service/frontend\u0001INVOKES\u0001Service/recommendation\u0001{\"calls\":0.956,\"function\":\"Show recommendations\",\"handling\":\"\",\"journey\":\"user_get_recommendations\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ListRecommendations\",\"steps\":1,\"waits_for\":\"reply\"}": 168,
     "Service/frontend-proxy\u0001CALLS\u0001Service/flagd\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 62,
     "Service/frontend-proxy\u0001CALLS\u0001Service/flagd-ui\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"HTTP\",\"source\":\"published architecture\"}": 63,
     "Service/frontend-proxy\u0001CALLS\u0001Service/frontend\u0001{\"calls\":1372,\"declared\":true,\"journeys\":[\"Add to cart\",\"Browse the shop\",\"Place an order\",\"Show ads\",\"Show recommendations\",\"View a product\",\"View cart\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"HTTP\",\"source\":\"published architecture\"}": 65,
     "Service/frontend-proxy\u0001CALLS\u0001Service/image-provider\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"HTTP\",\"source\":\"published architecture\"}": 64,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.778,\"function\":\"Browse the shop\",\"handling\":\"\",\"journey\":\"user_session_start\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/\",\"steps\":1,\"waits_for\":\"reply\"}": 173,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.96,\"function\":\"Browse the shop\",\"handling\":\"\",\"journey\":\"user_index\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/\",\"steps\":1,\"waits_for\":\"reply\"}": 172,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.989,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/cart\",\"steps\":1,\"waits_for\":\"reply\"}": 115,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.989,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/products/[productId]/index\",\"steps\":1,\"waits_for\":\"reply\"}": 116,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.989,\"function\":\"Show recommendations\",\"handling\":\"\",\"journey\":\"user_get_recommendations\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/recommendations\",\"steps\":1,\"waits_for\":\"reply\"}": 169,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.992,\"function\":\"Show ads\",\"handling\":\"\",\"journey\":\"user_get_ads\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/data\",\"steps\":1,\"waits_for\":\"reply\"}": 165,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.992,\"function\":\"Show ads\",\"handling\":\"\",\"journey\":\"user_get_ads\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"GET\",\"steps\":1,\"waits_for\":\"reply\"}": 166,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":0.992,\"function\":\"View a product\",\"handling\":\"\",\"journey\":\"user_browse_product\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/products/[productId]/index\",\"steps\":1,\"waits_for\":\"reply\"}": 119,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/checkout\",\"steps\":1,\"waits_for\":\"reply\"}": 137,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/cart\",\"steps\":1,\"waits_for\":\"reply\"}": 156,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/checkout\",\"steps\":1,\"waits_for\":\"reply\"}": 157,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/products/[productId]/index\",\"steps\":1,\"waits_for\":\"reply\"}": 158,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":1.0,\"function\":\"View cart\",\"handling\":\"\",\"journey\":\"user_view_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/cart\",\"steps\":1,\"waits_for\":\"reply\"}": 176,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":3.026,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/cart\",\"steps\":4,\"waits_for\":\"reply\"}": 136,
+    "Service/frontend-proxy\u0001INVOKES\u0001Service/frontend\u0001{\"calls\":3.026,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/api/products/[productId]/index\",\"steps\":4,\"waits_for\":\"reply\"}": 138,
     "Service/payment\u0001CALLS\u0001Service/flagd\u0001{\"calls\":4,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 66,
+    "Service/payment\u0001INVOKES\u0001Service/flagd\u0001{\"calls\":0.036,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ResolveBoolean\",\"steps\":0,\"waits_for\":\"reply\"}": 159,
+    "Service/payment\u0001INVOKES\u0001Service/flagd\u0001{\"calls\":0.036,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ResolveFloat\",\"steps\":0,\"waits_for\":\"reply\"}": 160,
     "Service/product-catalog\u0001CALLS\u0001Datastore/astronomy-db\u0001{\"calls\":1305,\"declared\":true,\"journeys\":[\"Add to cart\",\"Place an order\",\"Show recommendations\",\"View a product\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"\",\"source\":\"published architecture\"}": 70,
     "Service/product-catalog\u0001CALLS\u0001Service/flagd\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 41,
+    "Service/product-catalog\u0001INVOKES\u0001Datastore/astronomy-db\u0001{\"calls\":0.989,\"function\":\"Add to cart\",\"handling\":\"\",\"journey\":\"user_add_to_cart\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":1,\"waits_for\":\"reply\"}": 117,
+    "Service/product-catalog\u0001INVOKES\u0001Datastore/astronomy-db\u0001{\"calls\":0.992,\"function\":\"View a product\",\"handling\":\"\",\"journey\":\"user_browse_product\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":1,\"waits_for\":\"reply\"}": 120,
+    "Service/product-catalog\u0001INVOKES\u0001Datastore/astronomy-db\u0001{\"calls\":3.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":3,\"waits_for\":\"reply\"}": 161,
+    "Service/product-catalog\u0001INVOKES\u0001Datastore/astronomy-db\u0001{\"calls\":4.944,\"function\":\"Show recommendations\",\"handling\":\"\",\"journey\":\"user_get_recommendations\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":2,\"waits_for\":\"reply\"}": 170,
+    "Service/product-catalog\u0001INVOKES\u0001Datastore/astronomy-db\u0001{\"calls\":8.256,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"query\",\"steps\":9,\"waits_for\":\"reply\"}": 139,
     "Service/recommendation\u0001CALLS\u0001Service/flagd\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 69,
     "Service/recommendation\u0001CALLS\u0001Service/product-catalog\u0001{\"calls\":86,\"declared\":true,\"journeys\":[\"Show recommendations\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 68,
+    "Service/recommendation\u0001INVOKES\u0001Service/product-catalog\u0001{\"calls\":0.956,\"function\":\"Show recommendations\",\"handling\":\"\",\"journey\":\"user_get_recommendations\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"ListProducts\",\"steps\":1,\"waits_for\":\"reply\"}": 171,
     "Service/shipping\u0001CALLS\u0001Service/flagd\u0001{\"declared\":true,\"mode\":\"unknown\",\"observed\":false,\"protocol\":\"gRPC\",\"source\":\"published architecture\"}": 43,
     "Service/shipping\u0001CALLS\u0001Service/quote\u0001{\"calls\":134,\"declared\":true,\"journeys\":[\"Place an order\"],\"mode\":\"sync\",\"observed\":true,\"observed_on\":\"2026-11-14\",\"protocol\":\"HTTP\",\"source\":\"published architecture\"}": 53,
+    "Service/shipping\u0001INVOKES\u0001Service/quote\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_multi\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/getquote\",\"steps\":1,\"waits_for\":\"reply\"}": 140,
+    "Service/shipping\u0001INVOKES\u0001Service/quote\u0001{\"calls\":1.0,\"function\":\"Place an order\",\"handling\":\"\",\"journey\":\"user_checkout_single\",\"mode\":\"sync\",\"observed_on\":\"2026-11-14\",\"on_error\":\"fail\",\"operation\":\"/getquote\",\"steps\":1,\"waits_for\":\"reply\"}": 162,
     "Test/2026-11-14 flag_adFailure\u0001EXERCISED\u0001Service/ad\u0001{}": 93,
     "Test/2026-11-14 flag_adHighCpu\u0001EXERCISED\u0001Service/ad\u0001{}": 94,
     "Test/2026-11-14 flag_adManualGc\u0001EXERCISED\u0001Service/ad\u0001{}": 95,

@@ -15,4 +15,27 @@ CALLS:
     protocol: gRPC
     source: published architecture
     target: "[[Service/flagd]]"
+INVOKES:
+  - calls: 0.036
+    function: Place an order
+    handling: ""
+    journey: user_checkout_single
+    mode: sync
+    observed_on: 2026-11-14
+    on_error: fail
+    operation: ResolveBoolean
+    steps: 0
+    target: "[[Service/flagd]]"
+    waits_for: reply
+  - calls: 0.036
+    function: Place an order
+    handling: ""
+    journey: user_checkout_single
+    mode: sync
+    observed_on: 2026-11-14
+    on_error: fail
+    operation: ResolveFloat
+    steps: 0
+    target: "[[Service/flagd]]"
+    waits_for: reply
 ---

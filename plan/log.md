@@ -1,3 +1,21 @@
 # Log
 
-No changes in this checkpoint.
+## 2026-12-09
+- **Changed** [[Function/Add to cart]]
+- **Changed** [[Function/Browse the shop]]
+- **Changed** [[Function/Place an order]]
+- **Changed** [[Function/Show ads]]
+- **Changed** [[Function/Show recommendations]]
+- **Changed** [[Function/View a product]]
+- **Changed** [[Function/View cart]]
+- **Changed** [[Service/accounting]]
+- **Changed** [[Service/ad]]
+- **Changed** [[Service/cart]]
+- **Changed** [[Service/checkout]]
+- **Changed** [[Service/fraud-detection]]
+- **Changed** [[Service/frontend-proxy]]
+- **Changed** [[Service/frontend]]
+- **Changed** [[Service/payment]]
+- **Changed** [[Service/product-catalog]]
+- **Changed** [[Service/recommendation]]
+- **Changed** [[Service/shipping]]

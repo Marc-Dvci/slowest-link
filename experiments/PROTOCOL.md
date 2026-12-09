@@ -58,3 +58,28 @@ and the restart is recorded.
 - E2 turns on the 14 failure flags in `flags.csv`. Each row names the component where the shop's code injects the
   fault. The flags file's other entries are left out: two target the agent service, which this compose set does not
   run, one controls telemetry content, and one makes the load generator flood the home page.
+
+## E3: partial faults (fixed 9 December 2026, before any E3 test ran)
+
+E1 and E2 asked whether a function **depends on** a component. E3 asks whether a fault smaller than a full stop takes
+the function **down**. The faults are in [`e3_tests.json`](e3_tests.json): four slow components, three frozen ones
+(their callers' connections stay open and get no answer), two frozen consumers, three failure flags at partial
+strength, and one pair of tests that repair the same two faults in opposite orders. None of them ran in E1 or E2.
+
+- **Injection.** A slow component: `tc qdisc ... netem delay` in its network namespace, from a helper container
+  (`nicolaka/netshoot`), so every packet it sends leaves later. A frozen component: `docker pause`. A flag: as in E2.
+  Nothing in the shop is changed.
+- **Predictions frozen first.** [`e3_predict.py`](e3_predict.py) writes `evidence/e3-predictions.json` from the plan as
+  committed with this section: for every scored window, the functions the evidence view reaches and the functions the
+  impact view expects to go down. The file is committed before the first E3 test starts.
+- **Timings.** 40 s baseline, then the steps at their offsets from the fault start (60 s for most tests, 150 s for the
+  frozen accounting service, 120 s for the restore-order pair), then up to 180 s of recovery after the last repair.
+- **Scoring.** Each window is scored like an E1 or E2 test: same prober, same baseline window, same bars (20 points of
+  failed attempts; a 95th percentile at least twice the baseline's and above 1 second; 20 points fewer orders served
+  by the back office, checked 90 seconds after the test).
+- **Downtime.** For each function, the time from the fault's start (not from a repair or a restart) until it is back:
+  the start of its first 5 good attempts in a row after its last bad one. An attempt is bad when it fails, or takes
+  longer than 1 second and twice the baseline's 95th percentile.
+- **A promise with a clock.** The frozen accounting test states a promise, every order recorded in the ledger within
+  120 s of its confirmation, and the clock starts at the order's confirmation (prober start time plus latency). The
+  ledger is polled every 2 seconds for each order's first appearance.
