@@ -6,6 +6,7 @@ import-operations  add each journey's operation-level calls, and its healthy lat
 check          run every check and print the findings
 explain        show one function's dependencies, slowest link and restore chain in each view
 whatif         read an outage notice and list the promises it breaks, with a restore order
+impact         say which functions a fault smaller than a stop takes down (slow, frozen, failing calls)
 predict        list, for each fault, the functions each view expects it to reach
 score          compare the outage tests' measured effects with the frozen predictions
 record-tests   write the outage tests into the plan, with the calls each function survived without
@@ -29,7 +30,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from slowest_link import checks, guard, report, scoring, whatif
+from slowest_link import checks, guard, impact, report, scoring, whatif
 from slowest_link.evidence import (
     apply_baselines,
     apply_invocations,
@@ -154,6 +155,43 @@ def cmd_whatif(a: argparse.Namespace) -> int:
     with open_store(a.vault, read_only=True) as conn:
         result = whatif.what_if(conn, notice, view=a.view)
     print(json.dumps(result.to_dict(), indent=2) if a.json else report.render_whatif(result))
+    return 0
+
+
+def parse_fault(text: str) -> impact.Fault:
+    """TARGET:EFFECT[:VALUE[:OPERATION,...]], for example currency:delay:0.8, payment:errors:0.1:Charge, email:hang."""
+    parts = text.split(":")
+    if len(parts) < 2:
+        raise argparse.ArgumentTypeError(f"{text!r}: write TARGET:EFFECT[:VALUE[:OPERATIONS]]")
+    target, effect = parts[0], parts[1]
+    value = float(parts[2]) if len(parts) > 2 and parts[2] else None
+    ops = tuple(o for o in parts[3].split(",") if o) if len(parts) > 3 else ()
+    try:
+        if effect == "delay":
+            return impact.Fault(target, effect, delay_s=value or 0.0)
+        if effect in ("errors", "partial_hang"):
+            return impact.Fault(target, effect, share=1.0 if value is None else value, operations=ops)
+        if effect == "hang":
+            return impact.Fault(target, effect, duration_s=60.0 if value is None else value)
+        return impact.Fault(target, effect)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+
+
+def cmd_impact(a: argparse.Namespace) -> int:
+    with open_store(a.vault, read_only=True) as conn:
+        try:
+            predicted = impact.predict(conn, a.fault, a.window)
+            order = impact.restore_order(conn, a.fault, a.window) if len(a.fault) > 1 else []
+        except KeyError as exc:
+            print(f"no component named {exc}", file=sys.stderr)
+            return 2
+    if a.json:
+        out = {"down": sorted(n for n, i in predicted.items() if i.down),
+               "functions": [i.to_dict() for i in predicted.values()], "repair_first": order}  # fmt: skip
+        print(json.dumps(out, indent=2))
+        return 0
+    print(report.render_impact(a.fault, predicted, order))
     return 0
 
 
@@ -401,6 +439,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--view", choices=checks.VIEWS, default="evidence")
     s.add_argument("--json", action="store_true")
     s.set_defaults(run=cmd_whatif)
+
+    s = sub.add_parser("impact", help="which functions a fault takes down (slow, frozen, failing calls)")
+    s.add_argument(
+        "fault", nargs="+", type=parse_fault, help="TARGET:EFFECT[:VALUE[:OPERATIONS]], e.g. currency:delay:0.8"
+    )
+    s.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
+    s.add_argument("--window", type=float, default=60.0, help="how long the faults last, in seconds")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(run=cmd_impact)
 
     s = sub.add_parser("predict", help="for each fault, the functions each view expects it to reach")
     s.add_argument("--vault", type=Path, default=DEFAULT_VAULT)

@@ -158,6 +158,7 @@ async def test_the_mcp_server_offers_the_checks_as_tools(vault: Path) -> None:
         "explain_function",
         "functions_depending_on",
         "what_if",
+        "impact_of",
         "check_new_call",
         "get_schema",
         "read_cypher",
@@ -192,3 +193,20 @@ def test_the_mcp_dependents_tool_names_the_functions_a_component_can_stop(vault:
     assert tool.fn(component="email")["functions"] == []  # a test proved orders survive without it
     assert len(tool.fn(component="email", view="architecture")["functions"]) == 7
     assert "error" in tool.fn(component="nothing")
+
+
+def test_the_mcp_impact_tool_tells_depends_on_from_goes_down(vault: Path) -> None:
+    server = build_server(vault)
+    tool = {t.name: t for t in server._tool_manager.list_tools()}["impact_of"]  # noqa: SLF001
+    slow = tool.fn(faults=[{"target": "currency", "effect": "delay", "delay_s": 0.2}])
+    assert slow["down"] == [] and [f["function"] for f in slow["functions"]] == ["Place an order"]
+    both = tool.fn(
+        faults=[
+            {"target": "currency", "effect": "delay", "delay_s": 0.2},
+            {"target": "recommendation", "effect": "hang"},
+        ]
+    )
+    assert both["down"] == ["Show recommendations"]
+    assert [r["fault"]["target"] for r in both["repair_first"]] == ["recommendation", "currency"]
+    assert "error" in tool.fn(faults=[{"target": "nowhere", "effect": "hang"}])
+    assert "error" in tool.fn(faults=[{"target": "cart", "effect": "melt"}])

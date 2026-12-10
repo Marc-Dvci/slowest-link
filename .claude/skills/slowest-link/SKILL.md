@@ -22,11 +22,13 @@ The continuity plan is a Relate graph in `plan/` (a Markdown vault: one note per
 | Why is this function at risk? | `explain_function(function)` |
 | Which functions can this component stop? | `functions_depending_on(component, view)` |
 | A provider or a component is down: what breaks, and what comes back first? | `what_if(notice)` |
+| A component is slow, frozen or failing some calls: which functions does it take down, and what to repair first? | `impact_of(faults)` |
 | Will this new call between services break a promise? | `check_new_call(source, target, functions)` |
 | Anything else about the graph | `get_schema()`, then `read_cypher(query)` (read-only) |
 
 Without the MCP server, the same answers come from the command line: `python -m slowest_link check`,
-`explain "<function>"`, `whatif "<notice>"`, `guard --call "<source>-><target>" --for "<function>"`.
+`explain "<function>"`, `whatif "<notice>"`, `impact <target>:<effect>[:<value>]`,
+`guard --call "<source>-><target>" --for "<function>"`.
 
 ## Rules
 

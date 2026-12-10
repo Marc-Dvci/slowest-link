@@ -42,6 +42,10 @@ from run_tests import (  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 NETEM_IMAGE = "nicolaka/netshoot:v0.13"
 LEDGER_POLL_S = 2.0
+# Healthy-start gate (PROTOCOL.md, E3): every journey's 95th percentile over the last 30 s must be under 0.5 s before a
+# baseline starts. product-catalog and checkout run with GOMEMLIMIT=16MiB and slow down when their heap nears that limit;
+# a restart brings them back. The gate looks only at the healthy shop, never at a fault window.
+GATE_WINDOW_S, GATE_P95_S, GATE_RESTARTS = 30.0, 0.5, ["product-catalog", "checkout"]
 
 
 class E3Runner(Runner):
@@ -73,8 +77,11 @@ class E3Runner(Runner):
             docker("unpause", target)
             self.frozen.discard(target)
         elif do == "flag":
-            test.setdefault("flags_confirmed", []).append(self.set_flag(step["flag"], step["variant"]))
             self.flags_on.add(step["flag"])
+            confirmed = self.set_flag(step["flag"], step["variant"])
+            test.setdefault("flags_confirmed", []).append(confirmed)
+            if not confirmed:
+                raise RuntimeError(f"{test['id']}: flagd did not confirm {step['flag']}={step['variant']}")
         elif do == "unflag":
             test.setdefault("flags_confirmed", []).append(self.reset_flags(step["flag"]))
             self.flags_on.discard(step["flag"])
@@ -93,7 +100,8 @@ class E3Runner(Runner):
                 pass
         self.frozen.clear()
         self.delayed.clear()
-        self.flag_file.write_text(self.flag_original, encoding="utf-8")
+        if self.flags_on:  # rewrite the flag file only when a flag is still on: every write makes flagd reload it
+            self.flag_file.write_text(self.flag_original, encoding="utf-8")
         self.flags_on.clear()
 
     # --- ledger --------------------------------------------------------------------------------------------------
@@ -116,6 +124,37 @@ class E3Runner(Runner):
         with (self.out / "ledger.jsonl").open("a", encoding="utf-8") as sink:
             sink.write(json.dumps({"test": test["id"], "first_seen": seen}) + "\n")
 
+    # --- healthy start -------------------------------------------------------------------------------------------
+    def slow_journeys(self) -> dict[str, float]:
+        """Journeys whose 95th percentile over the last GATE_WINDOW_S is at or above GATE_P95_S."""
+        since = time.time() - GATE_WINDOW_S
+        slow = {}
+        for journey in JOURNEYS:
+            latencies = sorted(float(r["latency_s"]) for r in self.attempts(journey, since))
+            if latencies:
+                p95 = latencies[max(0, -(-95 * len(latencies) // 100) - 1)]
+                if p95 >= GATE_P95_S:
+                    slow[journey] = p95
+        return slow
+
+    def healthy_start(self, record: dict[str, Any]) -> None:
+        for restarts in range(4):
+            time.sleep(GATE_WINDOW_S)
+            slow = self.slow_journeys()
+            if not slow:
+                return
+            if restarts == 3:
+                break
+            log(f"{record['id']}: slow before the baseline {slow}; restarting {', '.join(GATE_RESTARTS)}")
+            record.setdefault("gate", []).append(
+                {"t": round(time.time(), 2), "slow_p95_s": slow, "restarted": GATE_RESTARTS}
+            )
+            for name in GATE_RESTARTS:
+                docker("restart", "-t", "5", name, check=False)
+            if not self.wait_healthy(240):
+                self.remediate()
+        raise RuntimeError(f"{record['id']}: still slow after three restarts: {self.slow_journeys()}")
+
     # --- tests ---------------------------------------------------------------------------------------------------
     def run_e3(self, test: dict[str, Any]) -> None:
         free_gb = shutil.disk_usage(DOCKER_DISK).free / 1e9
@@ -123,8 +162,13 @@ class E3Runner(Runner):
             raise RuntimeError(f"only {free_gb:.1f} GB free on {DOCKER_DISK}; stopping before Docker's disk fills")
         if not self.wait_healthy(240):
             self.remediate()
-        log(f"{test['id']}: baseline ({test['title']})")
         record: dict[str, Any] = {"id": test["id"], "title": test["title"], "class": test["class"]}
+        if any(s["do"] == "flag" for s in test["steps"]):
+            # flagd stops watching its file after a failed read; a restart before a flag test starts a fresh watch.
+            docker("restart", "-t", "5", "flagd")
+            record["flagd_restarted"] = round(time.time(), 2)
+        self.healthy_start(record)
+        log(f"{test['id']}: baseline ({test['title']})")
         record["t_baseline"] = round(time.time(), 2)
         time.sleep(BASELINE_S)
         t0 = record["t_fault"] = round(time.time(), 2)

@@ -73,6 +73,52 @@ def window(kind: str) -> str:
     return f"{spans[0]} seconds" if len(spans) == 1 else f"{spans[0]} to {spans[-1]} seconds"
 
 
+def e3_section(e3: dict[str, Any], predictions: dict[str, Any]) -> list[str]:
+    """Partial faults (E3): the evidence view against the impact view, window by window."""
+    by_window = {w["id"]: w for w in predictions["windows"]}
+    out = [
+        "## Partial faults (E3)",
+        "",
+        f"Predictions of both views were committed before E3 ran (plan at {predictions['vault_commit']},",
+        "[`evidence/e3-predictions.json`](../evidence/e3-predictions.json)). A window is one fault, or one phase of the",
+        "restore-order tests; it is scored like an E1 or E2 test.",
+        "",
+        "| View | Function outages predicted | False alarms | Precision | Recall | Windows exactly right |",
+        "|---|---|---|---|---|---|",
+    ]
+    for view, label in (("evidence", "Evidence (depends on)"), ("impact", "Impact (goes down)")):
+        s = e3["views"][view]["score"]
+        out.append(
+            f"| {label} | {s['tp']} of {s['tp'] + s['fn']} | {s['fp']} | {pct(s['precision'])} | {pct(s['recall'])} | "
+            f"{s['exact']} of {s['tests']} |"
+        )
+    out += ["", "| Window | Fault | Measured down | Evidence | Impact |", "|---|---|---|---|---|"]
+    for o in e3["outcomes"]:
+        w = by_window[o["test"]]
+        judged = [f for f in e3["functions"] if f not in o["unjudged"]]
+        cells = []
+        for view in ("evidence", "impact"):
+            predicted = set(w["predicted"][view])
+            wrong = sum((f in predicted) != (f in o["affected"]) for f in judged)
+            cells.append("right" if not wrong else f"{wrong} wrong")
+        name = o["test"].replace(":fault", "")
+        out.append(f"| {name} | {w['title']} | {', '.join(o['affected']) or 'none'} | {cells[0]} | {cells[1]} |")
+    out += ["", "Downtime from the fault's start (seconds), per function that went down:", ""]
+    for test, row in e3["downtime_s"].items():
+        hit = {f: s for f, s in row.items() if s}
+        out.append(f"- {test}: " + (", ".join(f"{f} {s:g}" for f, s in hit.items()) or "none"))
+    for promise in e3.get("promises", []):
+        out += [
+            "",
+            f"Promise ({promise['test']}): {promise['function']} within {promise['within_s']} s, {promise['clock']}. "
+            f"{promise['orders_confirmed_while_frozen']} orders confirmed while accounting was frozen: "
+            f"{promise['recorded']} recorded, {promise['lost']} lost, {promise['late']} late "
+            f"(longest {promise['longest_s']} s).",
+        ]
+    out.append("")
+    return out
+
+
 def main() -> None:
     predictions = load("predictions.json")
     results = load("e1e2-results.json")
@@ -156,6 +202,11 @@ def main() -> None:
         if manual:
             out += ["Stop tests that left a journey down until the services were restarted:", ""]
             out += [f"- {m['component']}: {', '.join(m['journeys'])}" for m in manual] + [""]
+
+    e3 = load("e3-results.json")
+    e3_predictions = load("e3-predictions.json")
+    if e3 and e3_predictions:
+        out += e3_section(e3, e3_predictions)
 
     if agent:
         out += [

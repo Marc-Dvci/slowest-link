@@ -83,3 +83,20 @@ strength, and one pair of tests that repair the same two faults in opposite orde
 - **A promise with a clock.** The frozen accounting test states a promise, every order recorded in the ledger within
   120 s of its confirmation, and the clock starts at the order's confirmation (prober start time plus latency). The
   ledger is polled every 2 seconds for each order's first appearance.
+
+### How E3 ran (10 December 2026)
+
+- **A healthy start.** product-catalog and checkout run with a 16 MiB `GOMEMLIMIT` and slow down when their heap nears
+  it; a restart brings them back. Before every baseline, each journey's 95th percentile over the last 30 seconds must
+  be under 0.5 seconds; if not, the runner restarts product-catalog (in the second and third sessions, checkout too) and checks
+  again, at most three times. Every restart is recorded in the test's timeline (`gate`). The gate looks only at the
+  healthy shop, never at a fault window.
+- **Flags.** Before a flag test, flagd is restarted so that it reads its file afresh, and a test stops unless flagd
+  confirms the flag's variant (`flags_confirmed`). The flag file is written only when a flag changes.
+- **Three sessions**, each with its own prober stream, all scored against the predictions committed before the first:
+  [`e3/tests-01-09/`](../evidence/e3/tests-01-09/), [`e3/tests-13-14/`](../evidence/e3/tests-13-14/) and
+  [`e3/tests-10-12/`](../evidence/e3/tests-10-12/). `python experiments/score_e3.py --run evidence/e3/tests-01-09
+  evidence/e3/tests-13-14 evidence/e3/tests-10-12` writes [`evidence/e3-results.json`](../evidence/e3-results.json).
+- **Proof of the order.** The SHA-256 of `evidence/e3-predictions.json` was timestamped with OpenTimestamps before the
+  first test ([`e3-predictions.json.ots`](../evidence/e3-predictions.json.ots); `ots verify` checks it against
+  Bitcoin).

@@ -156,3 +156,32 @@ def render_guard(result: GuardResult) -> str:
         )
         lines.append(f"       {path_text(f['path'], f['hidden_hops'])}")
     return "\n".join(lines)
+
+
+def render_impact(faults: list[Any], predicted: dict[str, Any], order: list[dict[str, Any]]) -> str:
+    """The impact view for some faults: each function it reaches, whether it goes down, and why."""
+    described = []
+    for f in faults:
+        extra = {"delay": f" {f.delay_s:g} s", "errors": f" {f.share:.0%}", "partial_hang": f" {f.share:.0%}"}.get(
+            f.effect, ""
+        )
+        ops = f" on {', '.join(f.operations)}" if f.operations else ""
+        described.append(f"{f.target} {f.effect}{extra}{ops}")
+    lines = [f"Faults: {'; '.join(described)}", ""]
+    reached = [i for i in predicted.values() if i.state != "unreached"]
+    if not reached:
+        lines.append("No function reaches these components.")
+    for i in sorted(reached, key=lambda x: (not x.down, x.function)):
+        if i.p95_s is not None:
+            figures = f"failures +{i.failure_rise:.0%}, p95 {i.p95_s:.2f} s (healthy {i.baseline_p95_s:.2f} s)"
+        else:
+            figures = f"orders served {i.delay_s:.0f} s late"
+        lines.append(f"{'DOWN ' if i.down else 'up   '} {i.function}: {i.state}; {figures}")
+        for reason in i.reasons[:6]:
+            lines.append(f"        {reason}")
+    if order:
+        lines += ["", "Repair first:"]
+        for n, r in enumerate(order, 1):
+            takes = ", ".join(r["takes_down"]) or "takes no function down"
+            lines.append(f"  {n}. {r['fault']['target']} ({r['fault']['effect']}): {takes}")
+    return "\n".join(lines)

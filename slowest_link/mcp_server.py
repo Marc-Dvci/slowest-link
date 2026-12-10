@@ -15,7 +15,7 @@ from typing import Any
 import relate
 from mcp.server.mcpserver import MCPServer
 
-from slowest_link import checks, guard, whatif
+from slowest_link import checks, guard, impact, whatif
 from slowest_link.store import open_store, rows
 
 ROW_CAP = 200
@@ -30,6 +30,10 @@ async), and which functions an outage test proved survive without it (survives_w
 Three views: plan (the plan's own list per function), architecture (declared calls, followed through) and evidence
 (calls in each function's own traces, synchronous, minus proven survivals). Prefer the evidence view and say which
 view an answer uses.
+
+For a fault smaller than a full stop (a slow component, a frozen one, a share of failing calls), impact_of says which
+functions it takes down, from each journey's operation-level calls (INVOKES: calls and steps per attempt, and the
+caller's timeout and error handling).
 
 Every number you state must come from a tool result. Quote the path that explains a finding.
 """
@@ -106,6 +110,30 @@ def build_server(vault: Path) -> MCPServer:
         functions it reaches, which promises break, and a restore order."""
         with open_store(vault, read_only=True) as conn:
             return whatif.what_if(conn, notice, view=_view(view)).to_dict()
+
+    @server.tool()
+    def impact_of(faults: list[dict[str, Any]], window_s: float = 60.0) -> dict[str, Any]:
+        """Which functions a fault takes down, not only which ones depend on it (the impact view). Each fault:
+        {"target": component, "effect": "stop" | "hang" | "delay" | "errors" | "partial_hang", "delay_s": seconds
+        (delay), "share": 0..1 (errors, partial_hang), "operations": ["EmptyCart", ...] (errors, partial_hang),
+        "duration_s": seconds (hang)}. Returns, per function, its expected state (down, slowed, reached, unreached),
+        failure rise and 95th-percentile latency with the reasons, and which fault to repair first."""
+        try:
+            parsed = [impact.Fault.from_dict(f) for f in faults]
+        except (KeyError, ValueError, TypeError) as exc:
+            return {"error": f"bad fault: {exc}"}
+        with open_store(vault, read_only=True) as conn:
+            try:
+                predicted = impact.predict(conn, parsed, window_s)
+                order = impact.restore_order(conn, parsed, window_s) if len(parsed) > 1 else []
+            except KeyError as exc:
+                return {"error": f"no component named {exc}; get_schema and read_cypher list the names"}
+        return {
+            "faults": [f.to_dict() for f in parsed],
+            "down": sorted(n for n, i in predicted.items() if i.down),
+            "functions": [i.to_dict() for i in predicted.values() if i.state != "unreached"],
+            "repair_first": order,
+        }
 
     @server.tool()
     def check_new_call(

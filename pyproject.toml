@@ -44,6 +44,8 @@ include = [
     "*/slowest_link/evidence.py",
     "*/slowest_link/export.py",
     "*/slowest_link/guard.py",
+    "*/slowest_link/impact.py",
+    "*/slowest_link/operations.py",
     "*/slowest_link/scoring.py",
     "*/slowest_link/seed.py",
     "*/slowest_link/store.py",
