@@ -25,8 +25,8 @@ In business-continuity audits I worked on, recovery times were set one applicati
 | Criterion | Where it is answered |
 |---|---|
 | Relate and connected context | [How it uses Relate](#how-it-uses-relate): the answers are path aggregates computed in Cypher on Relate ([`slowest_link/checks.py`](slowest_link/checks.py)); the plan is a Markdown vault Relate opens as a graph; the same queries run in the CLI, the MCP server and the browser ([parity check](web/test/parity.mjs)) |
-| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, agent skill and hook, CI guard, browser page, Docker images; 178 tests and 12 browser tests |
-| Usefulness | [Use case](#use-case), [Results](#results): every finding comes from the OpenTelemetry Astronomy Shop run unmodified, its traces and 34 outage tests on it; an open upstream issue reports the order loss the Kafka test measured; 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise; [14 partial faults](#partial-faults-depends-on-or-goes-down) predicted before they ran, 10 of 10 outages with no false alarm, and the right fault to repair first |
+| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, agent skill and hook, CI guard, browser page, Docker images; 179 tests and 12 browser tests |
+| Usefulness | [Use case](#use-case), [Results](#results): every finding comes from the OpenTelemetry Astronomy Shop run unmodified, its traces, 34 outage tests and 14 partial faults on it; an open upstream issue reports the order loss the Kafka test measured; 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise; [14 partial faults](#partial-faults-depends-on-or-goes-down) predicted before they ran, 10 of 10 outages with no false alarm, and the right fault to repair first |
 | Documentation and reproducibility | [Run it](#run-it) needs no keys and no Docker; [`experiments/PROTOCOL.md`](experiments/PROTOCOL.md) and the committed evidence reproduce every number |
 | Creativity | A recovery promise checked as a path through a graph, with three kinds of evidence on each edge: declared, observed, proved by a test; and a view that tells a function that depends on a component from one the component's fault takes down |
 | AI and agentic capabilities | [Agents](#agents): MCP tools, an agent skill, a coding-agent hook that blocks a promise-breaking change, and a measured agent evaluation |
@@ -56,11 +56,12 @@ Continuity plans share that blind spot. A business impact analysis gives each fu
 
 In EU finance, DORA sets the same expectation in general terms. The business impact analysis "shall consider the criticality of identified and mapped business functions, support processes, third-party dependencies and information assets, and their interdependencies"[^2], and continuity plans are tested at least yearly[^3]. A service downtime longer than 2 hours for ICT services that support critical or important functions is one of the materiality thresholds used to classify a major incident[^4]. Slowest Link supports that dependency analysis and the yearly recovery tests: it computes the interdependencies behind each promise and records each test on the same graph.
 
-Slowest Link is for the continuity lead who signs the annual recovery test plan, and for the engineer on call at 07:40 when a provider's status page turns red. It answers three questions from the graph:
+Slowest Link is for the continuity lead who signs the annual recovery test plan, and for the engineer on call at 07:40 when a provider's status page turns red. It answers four questions from the graph:
 
 1. **Which promises can't be kept?** The slowest recovery on any path under the function, and the longest restore chain, since a dependent comes back only after what it waits for.
 2. **What does this outage break, and what comes back first?** A free-text notice, mapped to components by full-text search, then to functions through the graph.
 3. **Will this change break a promise?** A new call between services, tried on a copy of the plan before it merges.
+4. **Which functions does a smaller fault take down, and what is repaired first?** A slow, frozen or partly failing component, read through each journey's operation-level calls and each caller's timeout and error handling.
 
 ## How it uses Relate
 
@@ -79,7 +80,7 @@ Slowest Link is for the continuity lead who signs the annual recovery test plan,
                       timeout_s, on_error, waits_for}]->(component)       and how its caller handles a failure
 ```
 
-Each `CALLS` edge carries three kinds of evidence. `declared`: the published architecture shows it. `observed` and `journeys`: traces show it, and for which functions. `survives_without`: an outage test proved the function keeps working without it. Three views read the same graph:
+Each `CALLS` edge carries three kinds of evidence. `declared`: the published architecture shows it. `observed` and `journeys`: traces show it, and for which functions. `survives_without`: an outage test proved the function keeps working without it. Four views read the same graph:
 
 | View | Edges it follows | What it shows |
 |---|---|---|
@@ -117,7 +118,7 @@ Plain code decides every finding, in Cypher on Relate. Models read and explain, 
 
 1. **Seed.** [`sources/`](sources/) holds the plan's inputs: the shop's published service diagram (34 declared calls between deployed components), a business impact analysis (9 functions with their promises and supporting components) and the recovery objective of each of 20 components. `python -m slowest_link seed` writes them into the vault.
 2. **Observe.** The shop ran under its own load generator, and 1,037 traces were exported from Jaeger ([`evidence/e0-traces/`](evidence/e0-traces/)). A trace's root span names its journey, so each call is recorded with the functions it serves. Producer spans make asynchronous calls, and work below a Kafka consumer serves the consumer's function.
-3. **Test.** Each of the 20 components was stopped for 60 seconds, and each of 14 failure flags was turned on, while a prober replayed every journey through the front door. The predictions of all three views were committed before any test ran ([`evidence/predictions.json`](evidence/predictions.json)). Then 14 partial faults ran, with the impact view's predictions committed and timestamped first ([`evidence/e3-predictions.json`](evidence/e3-predictions.json)).
+3. **Test.** Each of the 20 components was stopped for 60 seconds, and each of 14 failure flags was turned on, while a prober replayed every journey through the front door. The predictions of all three views were committed before any test ran ([`evidence/predictions.json`](evidence/predictions.json)). Then 14 partial faults ran, with both views' predictions committed first ([`evidence/e3-predictions.json`](evidence/e3-predictions.json)).
 4. **Check.** Broken promises, restore chains, plan gaps, hidden and unseen calls, untested components, shared points, what-if and guard.
 
 ## Agents
@@ -140,8 +141,8 @@ answers taken from the checks and committed before it ran ([`experiments/agent_e
 | Calling the Slowest Link tools on Relate | 31 of 36 | **11** | **924** |
 
 With the plan as continuity teams keep it, the model answered 19 of 36. With the graph Slowest Link builds, read as
-notes, it answered every question. Through the tools it answered in under a third of the time, with a sixth of the
-output tokens. Grading is exact, the same for every arm: three of the five tool answers graded wrong held exactly the
+notes, it answered every question. Through the tools it answered in under a third of the notes' time, with a sixth of
+their output tokens. Grading is exact, the same for every arm: three of the five tool answers graded wrong held exactly the
 right names, written as objects with their counts instead of a list of names. When the model answered without calling
 a tool, it was told once to call one, as the skill requires (1 answer of 36). A first run, with two arms and seven
 tools, is kept in [`evidence/agent-eval/v1/`](evidence/agent-eval/v1/).
@@ -208,6 +209,8 @@ The tests also corrected the graph, and the corrections are reviewable diffs in 
   broken.
 - **Email.** Every order's trace calls the email service, yet orders kept working while it was stopped. The test
   recorded `survives_without: Place an order`, and the email service no longer counts against that promise.
+- **Flagd.** Fraud screening kept working while flagd was stopped; the test recorded `survives_without: Screen orders
+  for fraud` on the fraud-detection call to flagd.
 - **Restarts.** Every other affected journey was back within 10.9 seconds of its component restarting.
 
 The scores above compare the tests with the predictions I committed at
@@ -230,17 +233,20 @@ attempts, or the expected 95th-percentile latency, crosses the bars the outage t
 
 Fourteen new faults then ran on the shop: four slow components, three frozen ones, two frozen consumers, three failure
 flags at partial strength, and two faults repaired in opposite orders. Both views' predictions were committed at
-[`673e339`](https://github.com/Marc-Dvci/slowest-link/commit/673e339) and timestamped with OpenTimestamps
-([`e3-predictions.json.ots`](evidence/e3-predictions.json.ots)) before the first test.
+[`673e339`](https://github.com/Marc-Dvci/slowest-link/commit/673e339) before the first test; Bitcoin block 979483
+confirms the file has not changed since that night ([`e3-predictions.json.ots`](evidence/e3-predictions.json.ots)).
+How E3 ran is in [`PROTOCOL.md`](experiments/PROTOCOL.md#how-e3-ran-10-december-2026).
 
 | View | Function outages predicted | False alarms | Windows exactly right |
 |---|---|---|---|
 | Evidence (depends on) | 9 of 10 | 14 | 5 of 16 |
 | **Impact (goes down)** | **10 of 10** | **0** | **16 of 16** |
 
-- With cart answering 110 ms late, the impact view expected "Add to cart" at 0.70 s and "View cart" at 0.24 s, both
-  under the 1-second bar, and "Place an order", which waits for cart in 12 steps, above it. The prober measured 0.70 s,
-  0.24 s, and orders down. The evidence view expected all three down.
+On a full stop the impact view gives the evidence view's answer, so it keeps the outage recall: on the 20 stop tests, with today's plan, it names 40 of 40 function outages with 2 false alarms (in sample, since the plan's three corrections came from those tests; the frozen evidence view had 39 of 40 and 4).
+
+- With cart answering 110 ms late, the impact view expected "Add to cart" at 0.697 s and "View cart" at 0.239 s, both
+  under the 1-second bar, and "Place an order", which waits for cart in 12 steps, above it. The prober measured 0.697 s,
+  0.239 s, and orders down. The evidence view expected all three down.
 - With email frozen, checkout waited its 1-second timeout on every order, then placed it: orders went from 0.18 s to
   1.25 s. The evidence view, which a stop test had taught that orders survive without email, expected nothing.
 - With Kafka answering 2 seconds late, no function went down, as the impact view expected; the evidence view expected
@@ -317,7 +323,7 @@ relate --read-only --database plan "MATCH (f:Function) RETURN f.name, f.promise_
 relate serve --mcp stdio --database plan --read-only      # Relate's own MCP server on the plan
 ```
 
-Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 178 tests run in a new random order each time; they cover 97% of the decision core's lines and 92% of its branches, and CI fails below 90%. `cd web && npm ci && node test/parity.mjs` checks that the browser code gives the command line's answers on Relate's WebAssembly build, 28 of 28 cases. `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 12 tests of every section, including an axe-core scan with no serious accessibility violation.
+Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 179 tests run in a new random order each time; they cover 97% of the decision core's lines and 92% of its branches, and CI fails below 90%. `cd web && npm ci && node test/parity.mjs` checks that the browser code gives the command line's answers on Relate's WebAssembly build, 28 of 28 cases. `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 12 tests of every section, including an axe-core scan with no serious accessibility violation.
 
 To repeat the experiments on your own machine (Docker, about 8 GB of images), follow [`experiments/PROTOCOL.md`](experiments/PROTOCOL.md).
 
@@ -349,9 +355,10 @@ To repeat the experiments on your own machine (Docker, about 8 GB of images), fo
 | While Kafka was down, checkout confirmed 24 orders and none reached the ledger; the 20 confirmed before did | [`run_tests.py`](experiments/run_tests.py) | [`test_claims.py`](tests/test_claims.py) |
 | 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise | [`sensitivity.py`](experiments/sensitivity.py) | [`test_claims.py`](tests/test_claims.py) |
 | On 14 partial faults, the impact view named all 10 function outages with no false alarm; the evidence view, 9 with 14 | [`impact.py`](slowest_link/impact.py), [`score_e3.py`](experiments/score_e3.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
-| The E3 predictions are the file timestamped before the first test | [`e3_predict.py`](experiments/e3_predict.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
+| The scored E3 predictions are the file committed before the first test and anchored in Bitcoin | [`e3_predict.py`](experiments/e3_predict.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
 | Repairing first the fault that takes a function down cut its downtime from 120 to 60 seconds | [`impact.py`](slowest_link/impact.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
 | A 150-second freeze of accounting made 16 of 75 orders late against a 120-second promise, and lost none | [`score_e3.py`](experiments/score_e3.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
+| On a full stop the impact view keeps the outage recall: 40 of 40 on the 20 stop tests with today's plan, 2 false alarms (in sample) | [`impact.py`](slowest_link/impact.py), [`results_report.py`](experiments/results_report.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
 | The operation-level edges in the plan are what the committed traces give | [`operations.py`](slowest_link/operations.py) | [`test_impact.py`](tests/test_impact.py) |
 
 ## Layout

@@ -13,7 +13,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from slowest_link import checks  # noqa: E402
+from slowest_link import checks, impact  # noqa: E402
 from slowest_link.report import minutes  # noqa: E402
 from slowest_link.store import open_store  # noqa: E402
 
@@ -73,7 +73,24 @@ def window(kind: str) -> str:
     return f"{spans[0]} seconds" if len(spans) == 1 else f"{spans[0]} to {spans[-1]} seconds"
 
 
-def e3_section(e3: dict[str, Any], predictions: dict[str, Any]) -> list[str]:
+def impact_on_stops(conn: Any, results: dict[str, Any]) -> dict[str, int]:
+    """The impact view on the E1 stop tests, with today's plan: a stop answers as the evidence view does."""
+    score = {"tp": 0, "fp": 0, "fn": 0, "exact": 0, "tests": 0}
+    for o in results["outcomes"]:
+        if o["kind"] != "stop":
+            continue
+        unjudged = set(o["unjudged"])
+        predicted = set(impact.down(conn, [impact.Fault(o["target"], "stop")])) - unjudged
+        measured = set(o["affected"]) - unjudged
+        score["tp"] += len(predicted & measured)
+        score["fp"] += len(predicted - measured)
+        score["fn"] += len(measured - predicted)
+        score["exact"] += predicted == measured
+        score["tests"] += 1
+    return score
+
+
+def e3_section(e3: dict[str, Any], predictions: dict[str, Any], stops: dict[str, int] | None = None) -> list[str]:
     """Partial faults (E3): the evidence view against the impact view, window by window."""
     by_window = {w["id"]: w for w in predictions["windows"]}
     out = [
@@ -92,6 +109,14 @@ def e3_section(e3: dict[str, Any], predictions: dict[str, Any]) -> list[str]:
             f"| {label} | {s['tp']} of {s['tp'] + s['fn']} | {s['fp']} | {pct(s['precision'])} | {pct(s['recall'])} | "
             f"{s['exact']} of {s['tests']} |"
         )
+    if stops:
+        out += [
+            "",
+            f"On a full stop the impact view gives the evidence view's answer. On the {stops['tests']} stop tests (E1), with "
+            f"today's plan, it names {stops['tp']} of {stops['tp'] + stops['fn']} function outages with {stops['fp']} false "
+            f"alarms, {stops['exact']} of {stops['tests']} tests exactly right. That is in sample: the plan's three "
+            "corrections came from those tests.",
+        ]
     out += ["", "| Window | Fault | Measured down | Evidence | Impact |", "|---|---|---|---|---|"]
     for o in e3["outcomes"]:
         w = by_window[o["test"]]
@@ -116,6 +141,25 @@ def e3_section(e3: dict[str, Any], predictions: dict[str, Any]) -> list[str]:
             f"{promise['recorded']} recorded, {promise['lost']} lost, {promise['late']} late "
             f"(longest {promise['longest_s']} s).",
         ]
+    out += [
+        "",
+        "Predicted and measured, for every function the impact view expected a fault to reach (95th-percentile latency "
+        "in seconds; failed attempts in percentage points above the baseline):",
+        "",
+        "| Window | Function | Predicted | Predicted p95 | Measured p95, baseline then fault | Predicted rise in "
+        "failures | Measured rise | Measured down |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for c in e3.get("calibration", []):
+        pr, me = c["predicted"], c["measured"]
+        if "baseline" not in me:
+            continue
+        rise = 100 * (me["fault"]["failure_rate"] - me["baseline"]["failure_rate"])
+        out.append(
+            f"| {c['window'].replace(':fault', '')} | {c['function']} | {pr['state']} | {pr['p95_s']:.3f} | "
+            f"{me['baseline']['p95_s']:.3f} then {me['fault']['p95_s']:.3f} | {100 * pr['failure_rise']:.0f} | "
+            f"{rise:.0f} | {'yes' if me['affected'] else 'no'} |"
+        )
     out.append("")
     return out
 
@@ -207,7 +251,11 @@ def main() -> None:
     e3 = load("e3-results.json")
     e3_predictions = load("e3-predictions.json")
     if e3 and e3_predictions:
-        out += e3_section(e3, e3_predictions)
+        stops = None
+        if results:
+            with open_store(ROOT / "plan", read_only=True) as conn:
+                stops = impact_on_stops(conn, results)
+        out += e3_section(e3, e3_predictions, stops)
 
     if agent:
         out += [

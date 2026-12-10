@@ -110,6 +110,8 @@ restore-order tests; it is scored like an E1 or E2 test.
 | Evidence (depends on) | 9 of 10 | 14 | 39% | 90% | 5 of 16 |
 | Impact (goes down) | 10 of 10 | 0 | 100% | 100% | 16 of 16 |
 
+On a full stop the impact view gives the evidence view's answer. On the 20 stop tests (E1), with today's plan, it names 40 of 40 function outages with 2 false alarms, 18 of 20 tests exactly right. That is in sample: the plan's three corrections came from those tests.
+
 | Window | Fault | Measured down | Evidence | Impact |
 |---|---|---|---|---|
 | e3-01 | currency answers 200 ms late | none | 1 wrong | right |
@@ -147,6 +149,31 @@ Downtime from the fault's start (seconds), for each function measured down:
 - e3-14: Show recommendations 60.1
 
 Promise (e3-08): Record orders in accounting within 120 s, from the order's confirmation. 75 orders confirmed while accounting was frozen: 75 recorded, 0 lost, 16 late (longest 150.3 s).
+
+Predicted and measured, for every function the impact view expected a fault to reach (95th-percentile latency in seconds; failed attempts in percentage points above the baseline):
+
+| Window | Function | Predicted | Predicted p95 | Measured p95, baseline then fault | Predicted rise in failures | Measured rise | Measured down |
+|---|---|---|---|---|---|---|---|
+| e3-01 | Place an order | slowed | 0.474 | 0.574 then 0.878 | 0 | 0 | no |
+| e3-02 | Place an order | down | 1.674 | 0.527 then 1.921 | 0 | 0 | yes |
+| e3-03 | Add to cart | slowed | 0.697 | 0.035 then 0.697 | 0 | 0 | no |
+| e3-03 | Place an order | down | 1.394 | 0.189 then 1.603 | 0 | 0 | yes |
+| e3-03 | View cart | slowed | 0.239 | 0.018 then 0.239 | 0 | 0 | no |
+| e3-04 | Place an order | reached | 0.074 | 0.251 then 0.232 | 0 | 0 | no |
+| e3-05 | Place an order | down | 1.074 | 0.184 then 1.251 | 0 | 0 | yes |
+| e3-06 | Show ads | down | 10.000 | 0.024 then 10.040 | 99 | 83 | yes |
+| e3-07 | Show recommendations | down | 10.000 | 0.030 then 10.025 | 96 | 83 | yes |
+| e3-10 | Place an order | slowed | 0.074 | 0.089 then 0.096 | 10 | 10 | no |
+| e3-11 | Place an order | down | 0.074 | 0.086 then 0.091 | 50 | 47 | yes |
+| e3-12 | Add to cart | reached | 0.037 | 0.035 then 0.035 | 0 | 0 | no |
+| e3-12 | Place an order | down | 10.000 | 0.075 then 10.042 | 25 | 50 | yes |
+| e3-12 | View cart | reached | 0.019 | 0.012 then 0.017 | 0 | 0 | no |
+| e3-13:both faults | Place an order | slowed | 0.474 | 0.090 then 0.475 | 0 | 0 | no |
+| e3-13:both faults | Show recommendations | down | 10.000 | 0.029 then 10.025 | 96 | 100 | yes |
+| e3-13:after the first repair | Show recommendations | down | 10.000 | 10.011 then 10.028 | 96 | 70 | yes |
+| e3-14:both faults | Place an order | slowed | 0.474 | 0.088 then 0.490 | 0 | 0 | no |
+| e3-14:both faults | Show recommendations | down | 10.000 | 0.029 then 10.029 | 96 | 71 | yes |
+| e3-14:after the first repair | Place an order | slowed | 0.474 | 0.489 then 0.487 | 0 | 0 | no |
 
 ## Agent evaluation
 

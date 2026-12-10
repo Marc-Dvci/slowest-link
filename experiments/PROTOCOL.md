@@ -42,7 +42,7 @@ cannot be judged, and that pair is left out of the score.
 ## Timings
 
 - Stop tests: 40 s baseline, 60 s with the component stopped, then up to 180 s of recovery.
-- Flag tests: 40 s baseline, 60 s with the flag on (the variant in `flags.csv`), then 60 s with it off.
+- Flag tests: 40 s baseline, the flag on for 76 s (the variant in `flags.csv`), then 60 s with it off.
 - Between tests, every journey must succeed 10 times in a row before the next baseline starts.
 
 ## Recovery
@@ -88,15 +88,16 @@ strength, and one pair of tests that repair the same two faults in opposite orde
 
 - **A healthy start.** product-catalog and checkout run with a 16 MiB `GOMEMLIMIT` and slow down when their heap nears
   it; a restart brings them back. Before every baseline, each journey's 95th percentile over the last 30 seconds must
-  be under 0.5 seconds; if not, the runner restarts product-catalog (in the second and third sessions, checkout too) and checks
-  again, at most three times. Every restart is recorded in the test's timeline (`gate`). The gate looks only at the
-  healthy shop, never at a fault window.
-- **Flags.** Before a flag test, flagd is restarted so that it reads its file afresh, and a test stops unless flagd
-  confirms the flag's variant (`flags_confirmed`). The flag file is written only when a flag changes.
-- **Three sessions**, each with its own prober stream, all scored against the predictions committed before the first:
-  [`e3/tests-01-09/`](../evidence/e3/tests-01-09/), [`e3/tests-13-14/`](../evidence/e3/tests-13-14/) and
-  [`e3/tests-10-12/`](../evidence/e3/tests-10-12/). `python experiments/score_e3.py --run evidence/e3/tests-01-09
-  evidence/e3/tests-13-14 evidence/e3/tests-10-12` writes [`evidence/e3-results.json`](../evidence/e3-results.json).
-- **Proof of the order.** The SHA-256 of `evidence/e3-predictions.json` was timestamped with OpenTimestamps before the
-  first test ([`e3-predictions.json.ots`](../evidence/e3-predictions.json.ots); `ots verify` checks it against
-  Bitcoin).
+  be under 0.5 seconds; if not, the runner restarts product-catalog (for e3-10 to e3-14, checkout too) and checks again,
+  at most three times. Every restart is recorded in the test's timeline (`gate`). The gate looks only at the healthy
+  shop, never at a fault window.
+- **Flags.** Before a flag test, flagd is restarted so that it reads its file afresh, the file is written only when a
+  flag changes, and the test runs only once flagd confirms the flag's variant (`flags_confirmed` in the timeline).
+- **Scored windows**, from three sessions, each with its own prober stream: e3-01 to e3-09
+  ([`e3/tests-01-09/`](../evidence/e3/tests-01-09/)), e3-13 and e3-14 ([`e3/tests-13-14/`](../evidence/e3/tests-13-14/)),
+  e3-10 to e3-12 ([`e3/tests-10-12/`](../evidence/e3/tests-10-12/)). `python experiments/score_e3.py --run
+  evidence/e3/tests-01-09 evidence/e3/tests-13-14 evidence/e3/tests-10-12` writes
+  [`evidence/e3-results.json`](../evidence/e3-results.json).
+- **The predictions file.** It was committed at `673e339` (23:58 CET on 9 December), before the first E3 test, and its
+  SHA-256 was sent to four OpenTimestamps calendars. Bitcoin block 979483 (01:08 CET on 10 December) confirms that the
+  file has not changed since ([`e3-predictions.json.ots`](../evidence/e3-predictions.json.ots); `ots verify` checks it).

@@ -13,7 +13,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ["evidence/e3/tests-01-09", "evidence/e3/tests-13-14", "evidence/e3/tests-10-12"]
-# The digest timestamped with OpenTimestamps before the first E3 test (evidence/e3-predictions.json.ots).
+# The digest committed at 673e339 before the first E3 test and anchored in Bitcoin block 979483
+# (evidence/e3-predictions.json.ots).
 STAMPED_SHA256 = "32cf2aaf3789b0f876e9e3ceee40020cb414f619dfd62046adc35a0fee637122"
 
 
@@ -29,9 +30,11 @@ def results(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     return dict(json.loads(out.read_text(encoding="utf-8")))
 
 
-def test_the_predictions_are_the_file_timestamped_before_the_tests() -> None:
+def test_the_predictions_are_the_file_committed_before_the_tests() -> None:
     digest = hashlib.sha256((ROOT / "evidence" / "e3-predictions.json").read_bytes()).hexdigest()
     assert digest == STAMPED_SHA256
+    # The OpenTimestamps proof is for that digest (a detached proof stores the file's SHA-256 after its header).
+    assert bytes.fromhex(STAMPED_SHA256) in (ROOT / "evidence" / "e3-predictions.json.ots").read_bytes()
 
 
 def test_the_committed_results_are_what_the_evidence_gives(results: dict[str, Any]) -> None:
@@ -60,3 +63,15 @@ def test_the_frozen_consumer_delayed_orders_and_lost_none(results: dict[str, Any
     assert promise["orders_confirmed_while_frozen"] == 75
     assert (promise["recorded"], promise["lost"], promise["late"]) == (75, 0, 16)
     assert promise["predicted"]["late_share_of_freeze_orders"] == 0.2
+
+
+def test_on_a_full_stop_the_impact_view_keeps_the_outage_recall() -> None:
+    sys.path.insert(0, str(ROOT / "experiments"))
+    from results_report import impact_on_stops  # noqa: PLC0415 - the experiment script, as the report runs it
+
+    from slowest_link.store import open_store  # noqa: PLC0415
+
+    results = json.loads((ROOT / "evidence" / "e1e2-results.json").read_text(encoding="utf-8"))
+    with open_store(ROOT / "plan", read_only=True) as conn:
+        score = impact_on_stops(conn, results)
+    assert score == {"tp": 40, "fp": 2, "fn": 0, "exact": 18, "tests": 20}

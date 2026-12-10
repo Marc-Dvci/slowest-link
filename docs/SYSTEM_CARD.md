@@ -33,6 +33,9 @@ changes to promises and recovery times are made in the notes and reviewed as dif
   component stops took a function down 40 times. The evidence view, frozen before the tests, predicted 39 of them with
   4 false alarms. Taking out the three corrections the tests wrote afterwards, today's plan gives the frozen
   predictions back exactly.
+- On 14 partial faults (slow, frozen, partly failing components), with both views' predictions committed before the
+  tests, the impact view named all 10 function outages with no false alarm; the evidence view named 9 with 14 false
+  alarms ([`RESULTS.md`](RESULTS.md#partial-faults-e3)). On a full stop the impact view gives the evidence view's answer.
 - The browser code gives the command line's answers on 28 of 28 cases ([`web/test/parity.mjs`](../web/test/parity.mjs)).
 - 9,020 of 10,000 random plans that pass today's one-at-a-time check still have a function whose slowest link is past
   its promise, on the measured paths ([`evidence/sensitivity.json`](../evidence/sensitivity.json)).

@@ -55,7 +55,7 @@ def downtime(
         good = r["ok"] and float(r["latency_s"]) <= limit
         run = run + [r] if good else []
         if len(run) == RECOVERED_RUN:
-            return round(run[0]["t"] - t_fault, 1)
+            return round(float(run[0]["t"]) - t_fault, 1)
     return round(t_end - t_fault, 1)
 
 
@@ -68,8 +68,11 @@ def main() -> None:
     a = ap.parse_args()
     predictions = json.loads(a.predictions.read_text(encoding="utf-8"))
     by_window = {w["id"]: w for w in predictions["windows"]}
-    # Runs that each hold some of the tests (PROTOCOL.md, E3: run 2 and run 3) are read together.
-    records, timeline, backoffice, ledger = [], [], {}, {}
+    # Sessions that each hold some of the tests (PROTOCOL.md, "How E3 ran") are read together.
+    records: list[dict[str, Any]] = []
+    timeline: list[dict[str, Any]] = []
+    backoffice: dict[str, Any] = {}
+    ledger: dict[str, Any] = {}
     for run_dir in a.run_dirs:
         records += read_jsonl(run_dir / "probe.jsonl")
         timeline += read_jsonl(run_dir / "timeline.jsonl")
@@ -126,8 +129,8 @@ def main() -> None:
     # The promise with a clock: each order's delay from its confirmation to its first sight in the ledger.
     promises = []
     for promise in predictions.get("promises", []):
-        test = next((t for t in timeline if t["id"] == promise["test"]), None)
-        if test is None:
+        test = next((t for t in timeline if t["id"] == promise["test"]), {})
+        if not test:
             continue
         seen = ledger.get(promise["test"], {}).get("first_seen", {})
         t_fault = float(test["t_fault"])
