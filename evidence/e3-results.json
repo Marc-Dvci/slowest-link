@@ -1,0 +1,3522 @@
+{
+  "functions": [
+    "Add to cart",
+    "Browse the shop",
+    "Place an order",
+    "Record orders in accounting",
+    "Screen orders for fraud",
+    "Show ads",
+    "Show recommendations",
+    "View a product",
+    "View cart"
+  ],
+  "predictions_commit": "9c5100b",
+  "views": {
+    "evidence": {
+      "score": {
+        "tp": 9,
+        "fp": 14,
+        "fn": 1,
+        "tn": 120,
+        "precision": 0.391,
+        "recall": 0.9,
+        "exact": 5,
+        "tests": 16
+      },
+      "errors": [
+        {
+          "test": "e3-01:fault",
+          "function": "Place an order",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-03:fault",
+          "function": "Add to cart",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-03:fault",
+          "function": "View cart",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-04:fault",
+          "function": "Place an order",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-04:fault",
+          "function": "Record orders in accounting",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-04:fault",
+          "function": "Screen orders for fraud",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-05:fault",
+          "function": "Place an order",
+          "predicted": false,
+          "measured": true
+        },
+        {
+          "test": "e3-08:fault",
+          "function": "Record orders in accounting",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-09:fault",
+          "function": "Screen orders for fraud",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-10:fault",
+          "function": "Place an order",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-12:fault",
+          "function": "Add to cart",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-12:fault",
+          "function": "View cart",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-13:both faults",
+          "function": "Place an order",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-14:both faults",
+          "function": "Place an order",
+          "predicted": true,
+          "measured": false
+        },
+        {
+          "test": "e3-14:after the first repair",
+          "function": "Place an order",
+          "predicted": true,
+          "measured": false
+        }
+      ]
+    },
+    "impact": {
+      "score": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 134,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 16,
+        "tests": 16
+      },
+      "errors": []
+    }
+  },
+  "by_class": {
+    "delayed queue": {
+      "evidence": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 16,
+        "precision": 0.0,
+        "recall": null,
+        "exact": 0,
+        "tests": 2
+      },
+      "impact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18,
+        "precision": null,
+        "recall": null,
+        "exact": 2,
+        "tests": 2
+      }
+    },
+    "fallback": {
+      "evidence": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "tn": 24,
+        "precision": 1.0,
+        "recall": 0.667,
+        "exact": 2,
+        "tests": 3
+      },
+      "impact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 3,
+        "tests": 3
+      }
+    },
+    "partial errors": {
+      "evidence": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 22,
+        "precision": 0.4,
+        "recall": 1.0,
+        "exact": 1,
+        "tests": 3
+      },
+      "impact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 25,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 3,
+        "tests": 3
+      }
+    },
+    "restore order": {
+      "evidence": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 0,
+        "tn": 30,
+        "precision": 0.5,
+        "recall": 1.0,
+        "exact": 1,
+        "tests": 4
+      },
+      "impact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 4,
+        "tests": 4
+      }
+    },
+    "slow dependency": {
+      "evidence": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 0,
+        "tn": 28,
+        "precision": 0.25,
+        "recall": 1.0,
+        "exact": 1,
+        "tests": 4
+      },
+      "impact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 4,
+        "tests": 4
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "test": "e3-01:fault",
+      "kind": "e3",
+      "target": "currency",
+      "affected": [],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.012
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 19,
+            "failure_rate": 0.0,
+            "p95_s": 0.574
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.878
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.033
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.028
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.009
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.016
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.011
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.9,
+        "user_browse_product": 0.9,
+        "user_get_recommendations": 0.9,
+        "user_get_ads": 0.9,
+        "user_view_cart": 0.9,
+        "user_add_to_cart": 1.0,
+        "user_checkout_single": 0.0
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-02:fault",
+      "kind": "e3",
+      "target": "currency",
+      "affected": [
+        "Place an order"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.527
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 1.921
+          },
+          "affected": true
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.033
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 1.0,
+        "user_browse_product": 1.0,
+        "user_get_recommendations": 0.0,
+        "user_get_ads": 1.0,
+        "user_view_cart": 1.0,
+        "user_add_to_cart": 0.1,
+        "user_checkout_single": 0.5
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-03:fault",
+      "kind": "e3",
+      "target": "cart",
+      "affected": [
+        "Place an order"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.697
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.189
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 1.603
+          },
+          "affected": true
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.239
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.1,
+        "user_browse_product": 0.1,
+        "user_get_recommendations": 0.1,
+        "user_get_ads": 0.1,
+        "user_view_cart": 0.1,
+        "user_add_to_cart": 0.2,
+        "user_checkout_single": 0.8
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-04:fault",
+      "kind": "e3",
+      "target": "kafka",
+      "affected": [],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.022
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.251
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.232
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.031
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.2,
+        "user_browse_product": 0.2,
+        "user_get_recommendations": 0.2,
+        "user_get_ads": 0.2,
+        "user_view_cart": 0.2,
+        "user_add_to_cart": 0.3,
+        "user_checkout_single": 1.3
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-05:fault",
+      "kind": "e3",
+      "target": "email",
+      "affected": [
+        "Place an order"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.012
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.184
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 1.251
+          },
+          "affected": true
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.032
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.032
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.017
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.01
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.6,
+        "user_browse_product": 0.6,
+        "user_get_recommendations": 0.6,
+        "user_get_ads": 0.6,
+        "user_view_cart": 0.6,
+        "user_add_to_cart": 0.6,
+        "user_checkout_single": 1.6
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-06:fault",
+      "kind": "e3",
+      "target": "ad",
+      "affected": [
+        "Show ads"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 19,
+            "failure_rate": 0.0,
+            "p95_s": 0.625
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.575
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.024
+          },
+          "fault": {
+            "attempts": 6,
+            "failure_rate": 0.833,
+            "p95_s": 10.04
+          },
+          "affected": true
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.028
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.028
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.9,
+        "user_browse_product": 0.9,
+        "user_get_recommendations": 0.0,
+        "user_get_ads": 1.0,
+        "user_view_cart": 0.9,
+        "user_add_to_cart": 0.0,
+        "user_checkout_single": 0.3
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-07:fault",
+      "kind": "e3",
+      "target": "recommendation",
+      "affected": [
+        "Show recommendations"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.406
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.341
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "fault": {
+            "attempts": 6,
+            "failure_rate": 0.833,
+            "p95_s": 10.025
+          },
+          "affected": true
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.1,
+        "user_browse_product": 0.1,
+        "user_get_recommendations": 0.0,
+        "user_get_ads": 0.4,
+        "user_view_cart": 0.1,
+        "user_add_to_cart": 0.3,
+        "user_checkout_single": 0.9
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-08:fault",
+      "kind": "e3",
+      "target": "accounting",
+      "affected": [],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 148,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 148,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.342
+          },
+          "fault": {
+            "attempts": 75,
+            "failure_rate": 0.0,
+            "p95_s": 0.253
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 149,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "fault": {
+            "attempts": 148,
+            "failure_rate": 0.0,
+            "p95_s": 0.032
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 148,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 148,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.2,
+        "user_browse_product": 0.0,
+        "user_get_recommendations": 0.1,
+        "user_get_ads": 0.4,
+        "user_view_cart": 0.0,
+        "user_add_to_cart": 0.2,
+        "user_checkout_single": 1.5
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-09:fault",
+      "kind": "e3",
+      "target": "fraud-detection",
+      "affected": [],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.203
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.619
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.031
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.4,
+        "user_browse_product": 0.2,
+        "user_get_recommendations": 0.3,
+        "user_get_ads": 0.7,
+        "user_view_cart": 0.2,
+        "user_add_to_cart": 0.5,
+        "user_checkout_single": 1.8
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-10:fault",
+      "kind": "e3",
+      "target": "payment",
+      "affected": [],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.089
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.1,
+            "p95_s": 0.096
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.036
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.8,
+        "user_browse_product": 0.7,
+        "user_get_recommendations": 0.9,
+        "user_get_ads": 0.8,
+        "user_view_cart": 0.8,
+        "user_add_to_cart": 0.8,
+        "user_checkout_single": 1.1
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-11:fault",
+      "kind": "e3",
+      "target": "payment",
+      "affected": [
+        "Place an order"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.04
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.021
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.086
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.467,
+            "p95_s": 0.091
+          },
+          "affected": true
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.023
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.03
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.017
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.009
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.6,
+        "user_browse_product": 0.6,
+        "user_get_recommendations": 0.7,
+        "user_get_ads": 0.6,
+        "user_view_cart": 0.6,
+        "user_add_to_cart": 0.6,
+        "user_checkout_single": 0.9
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-12:fault",
+      "kind": "e3",
+      "target": "cart",
+      "affected": [
+        "Place an order"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.075
+          },
+          "fault": {
+            "attempts": 10,
+            "failure_rate": 0.5,
+            "p95_s": 10.042
+          },
+          "affected": true
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.009
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.012
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.017
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.5,
+        "user_browse_product": 0.3,
+        "user_get_recommendations": 0.5,
+        "user_get_ads": 0.5,
+        "user_view_cart": 0.5,
+        "user_add_to_cart": 0.5,
+        "user_checkout_single": 1.8
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-13:both faults",
+      "kind": "e3",
+      "target": "currency,recommendation",
+      "affected": [
+        "Show recommendations"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.09
+          },
+          "fault": {
+            "attempts": 29,
+            "failure_rate": 0.0,
+            "p95_s": 0.475
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.033
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "fault": {
+            "attempts": 6,
+            "failure_rate": 1.0,
+            "p95_s": 10.025
+          },
+          "affected": true
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 40,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.0,
+        "user_browse_product": 0.0,
+        "user_get_recommendations": 0.0,
+        "user_get_ads": 0.1,
+        "user_view_cart": 0.1,
+        "user_add_to_cart": 0.2,
+        "user_checkout_single": 0.3
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-13:after the first repair",
+      "kind": "e3",
+      "target": "recommendation",
+      "affected": [
+        "Show recommendations"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 49,
+            "failure_rate": 0.0,
+            "p95_s": 0.47
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.088
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 46,
+            "failure_rate": 0.13,
+            "p95_s": 10.011
+          },
+          "fault": {
+            "attempts": 6,
+            "failure_rate": 0.833,
+            "p95_s": 10.028
+          },
+          "affected": true
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 0.0,
+        "user_browse_product": 0.0,
+        "user_get_recommendations": 0.0,
+        "user_get_ads": 0.1,
+        "user_view_cart": 0.1,
+        "user_add_to_cart": 0.2,
+        "user_checkout_single": 0.3
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-14:both faults",
+      "kind": "e3",
+      "target": "currency,recommendation",
+      "affected": [
+        "Show recommendations"
+      ],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 20,
+            "failure_rate": 0.0,
+            "p95_s": 0.088
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.49
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.032
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.033
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "fault": {
+            "attempts": 7,
+            "failure_rate": 0.714,
+            "p95_s": 10.029
+          },
+          "affected": true
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 39,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 1.0,
+        "user_browse_product": 0.0,
+        "user_get_recommendations": 0.4,
+        "user_get_ads": 0.1,
+        "user_view_cart": 0.2,
+        "user_add_to_cart": 0.3,
+        "user_checkout_single": 1.1
+      },
+      "not_recovered": []
+    },
+    {
+      "test": "e3-14:after the first repair",
+      "kind": "e3",
+      "target": "currency",
+      "affected": [],
+      "unjudged": [],
+      "journeys": {
+        "user_add_to_cart": {
+          "function": "Add to cart",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.035
+          },
+          "affected": false
+        },
+        "user_browse_product": {
+          "function": "View a product",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "affected": false
+        },
+        "user_checkout_single": {
+          "function": "Place an order",
+          "baseline": {
+            "attempts": 50,
+            "failure_rate": 0.0,
+            "p95_s": 0.489
+          },
+          "fault": {
+            "attempts": 30,
+            "failure_rate": 0.0,
+            "p95_s": 0.487
+          },
+          "affected": false
+        },
+        "user_get_ads": {
+          "function": "Show ads",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.033
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.034
+          },
+          "affected": false
+        },
+        "user_get_recommendations": {
+          "function": "Show recommendations",
+          "baseline": {
+            "attempts": 46,
+            "failure_rate": 0.109,
+            "p95_s": 10.009
+          },
+          "fault": {
+            "attempts": 60,
+            "failure_rate": 0.0,
+            "p95_s": 0.029
+          },
+          "affected": false
+        },
+        "user_index": {
+          "function": "Browse the shop",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.02
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.019
+          },
+          "affected": false
+        },
+        "user_view_cart": {
+          "function": "View cart",
+          "baseline": {
+            "attempts": 99,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "fault": {
+            "attempts": 59,
+            "failure_rate": 0.0,
+            "p95_s": 0.018
+          },
+          "affected": false
+        }
+      },
+      "backoffice": {
+        "Record orders in accounting": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        },
+        "Screen orders for fraud": {
+          "baseline_share": 1.0,
+          "fault_share": 1.0,
+          "affected": false
+        }
+      },
+      "recovery_s": {
+        "user_index": 1.0,
+        "user_browse_product": 0.0,
+        "user_get_recommendations": 0.4,
+        "user_get_ads": 0.1,
+        "user_view_cart": 0.2,
+        "user_add_to_cart": 0.3,
+        "user_checkout_single": 1.1
+      },
+      "not_recovered": []
+    }
+  ],
+  "downtime_s": {
+    "e3-01": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-02": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 60.8,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-03": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 61.1,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-04": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-05": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 59.7,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-06": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 0.0,
+      "Show ads": 60.0
+    },
+    "e3-07": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 60.1,
+      "Show ads": 0.0
+    },
+    "e3-08": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-09": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-10": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 57.1,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-11": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 58.9,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-12": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 61.9,
+      "Show recommendations": 0.0,
+      "Show ads": 0.0
+    },
+    "e3-13": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 120.1,
+      "Show ads": 0.0
+    },
+    "e3-14": {
+      "Browse the shop": 0.0,
+      "View a product": 0.0,
+      "Add to cart": 0.0,
+      "View cart": 0.0,
+      "Place an order": 0.0,
+      "Show recommendations": 60.1,
+      "Show ads": 0.0
+    }
+  },
+  "calibration": [
+    {
+      "window": "e3-01:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": 0.474,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->currency Convert: 2 step(s) x 0.2 s"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 19,
+          "failure_rate": 0.0,
+          "p95_s": 0.574
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 0.878
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-02:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "down",
+        "failure_rise": 0.0,
+        "p95_s": 1.674,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->currency Convert: 2 step(s) x 0.8 s"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.527
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 1.921
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-03:fault",
+      "function": "Add to cart",
+      "predicted": {
+        "function": "Add to cart",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": 0.697,
+        "baseline_p95_s": 0.037,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->cart AddItem: 1 step(s) x 0.11 s",
+          "frontend->cart GetCart: 1 step(s) x 0.11 s",
+          "cart->valkey-cart query: 4 step(s) x 0.11 s on the way out"
+        ]
+      },
+      "measured": {
+        "function": "Add to cart",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.035
+        },
+        "fault": {
+          "attempts": 59,
+          "failure_rate": 0.0,
+          "p95_s": 0.697
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-03:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "down",
+        "failure_rise": 0.0,
+        "p95_s": 1.394,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->cart EmptyCart: 1 step(s) x 0.11 s",
+          "checkout->cart GetCart: 1 step(s) x 0.11 s",
+          "frontend->cart AddItem: 1 step(s) x 0.11 s",
+          "frontend->cart GetCart: 1 step(s) x 0.11 s",
+          "cart->flagd ResolveFloat: 1 step(s) x 0.11 s on the way out",
+          "cart->valkey-cart query: 7 step(s) x 0.11 s on the way out"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.189
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 1.603
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-03:fault",
+      "function": "View cart",
+      "predicted": {
+        "function": "View cart",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": 0.239,
+        "baseline_p95_s": 0.019,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->cart GetCart: 1 step(s) x 0.11 s",
+          "cart->valkey-cart query: 1 step(s) x 0.11 s on the way out"
+        ]
+      },
+      "measured": {
+        "function": "View cart",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.018
+        },
+        "fault": {
+          "attempts": 59,
+          "failure_rate": 0.0,
+          "p95_s": 0.239
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-04:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "reached",
+        "failure_rise": 0.0,
+        "p95_s": 0.074,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->kafka produce: the caller only waits for the write, a slow answer costs nothing"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.251
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 0.232
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-04:fault",
+      "function": "Record orders in accounting",
+      "predicted": {
+        "function": "Record orders in accounting",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": null,
+        "baseline_p95_s": null,
+        "delay_s": 2.0,
+        "reasons": [
+          "accounting->kafka consume: 1 step(s) x 2 s"
+        ]
+      },
+      "measured": {
+        "baseline_share": 1.0,
+        "fault_share": 1.0,
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-04:fault",
+      "function": "Screen orders for fraud",
+      "predicted": {
+        "function": "Screen orders for fraud",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": null,
+        "baseline_p95_s": null,
+        "delay_s": 4.0,
+        "reasons": [
+          "fraud-detection->kafka consume: 2 step(s) x 2 s"
+        ]
+      },
+      "measured": {
+        "baseline_share": 1.0,
+        "fault_share": 1.0,
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-05:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "down",
+        "failure_rise": 0.0,
+        "p95_s": 1.074,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->email /send_order_confirmation: waits 1 s, then carries on"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.184
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 1.251
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-06:fault",
+      "function": "Show ads",
+      "predicted": {
+        "function": "Show ads",
+        "state": "down",
+        "failure_rise": 0.992,
+        "p95_s": 10.0,
+        "baseline_p95_s": 0.033,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->ad GetAds: no timeout, 99% of attempts wait until the client gives up"
+        ]
+      },
+      "measured": {
+        "function": "Show ads",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.024
+        },
+        "fault": {
+          "attempts": 6,
+          "failure_rate": 0.833,
+          "p95_s": 10.04
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-07:fault",
+      "function": "Show recommendations",
+      "predicted": {
+        "function": "Show recommendations",
+        "state": "down",
+        "failure_rise": 0.956,
+        "p95_s": 10.0,
+        "baseline_p95_s": 0.039,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+        ]
+      },
+      "measured": {
+        "function": "Show recommendations",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.03
+        },
+        "fault": {
+          "attempts": 6,
+          "failure_rate": 0.833,
+          "p95_s": 10.025
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-08:fault",
+      "function": "Record orders in accounting",
+      "predicted": {
+        "function": "Record orders in accounting",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": null,
+        "baseline_p95_s": null,
+        "delay_s": 150.0,
+        "reasons": [
+          "accounting frozen 150 s: its queue holds the orders until then"
+        ]
+      },
+      "measured": {
+        "baseline_share": 1.0,
+        "fault_share": 1.0,
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-09:fault",
+      "function": "Screen orders for fraud",
+      "predicted": {
+        "function": "Screen orders for fraud",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": null,
+        "baseline_p95_s": null,
+        "delay_s": 60.0,
+        "reasons": [
+          "fraud-detection frozen 60 s: its queue holds the orders until then"
+        ]
+      },
+      "measured": {
+        "baseline_share": 1.0,
+        "fault_share": 1.0,
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-10:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "slowed",
+        "failure_rise": 0.1,
+        "p95_s": 0.074,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->payment Charge: 10% of calls fail, and the error travels up"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.089
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.1,
+          "p95_s": 0.096
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-11:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "down",
+        "failure_rise": 0.5,
+        "p95_s": 0.074,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->payment Charge: 50% of calls fail, and the error travels up"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.086
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.467,
+          "p95_s": 0.091
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-12:fault",
+      "function": "Add to cart",
+      "predicted": {
+        "function": "Add to cart",
+        "state": "reached",
+        "failure_rise": 0.0,
+        "p95_s": 0.037,
+        "baseline_p95_s": 0.037,
+        "delay_s": 0.0,
+        "reasons": []
+      },
+      "measured": {
+        "function": "Add to cart",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.035
+        },
+        "fault": {
+          "attempts": 59,
+          "failure_rate": 0.0,
+          "p95_s": 0.035
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-12:fault",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "down",
+        "failure_rise": 0.25,
+        "p95_s": 10.0,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->cart EmptyCart: no timeout, 25% of attempts wait until the client gives up"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.075
+        },
+        "fault": {
+          "attempts": 10,
+          "failure_rate": 0.5,
+          "p95_s": 10.042
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-12:fault",
+      "function": "View cart",
+      "predicted": {
+        "function": "View cart",
+        "state": "reached",
+        "failure_rise": 0.0,
+        "p95_s": 0.019,
+        "baseline_p95_s": 0.019,
+        "delay_s": 0.0,
+        "reasons": []
+      },
+      "measured": {
+        "function": "View cart",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.012
+        },
+        "fault": {
+          "attempts": 59,
+          "failure_rate": 0.0,
+          "p95_s": 0.017
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-13:both faults",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": 0.474,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->currency Convert: 2 step(s) x 0.2 s"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.09
+        },
+        "fault": {
+          "attempts": 29,
+          "failure_rate": 0.0,
+          "p95_s": 0.475
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-13:both faults",
+      "function": "Show recommendations",
+      "predicted": {
+        "function": "Show recommendations",
+        "state": "down",
+        "failure_rise": 0.956,
+        "p95_s": 10.0,
+        "baseline_p95_s": 0.039,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+        ]
+      },
+      "measured": {
+        "function": "Show recommendations",
+        "baseline": {
+          "attempts": 40,
+          "failure_rate": 0.0,
+          "p95_s": 0.029
+        },
+        "fault": {
+          "attempts": 6,
+          "failure_rate": 1.0,
+          "p95_s": 10.025
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-13:after the first repair",
+      "function": "Show recommendations",
+      "predicted": {
+        "function": "Show recommendations",
+        "state": "down",
+        "failure_rise": 0.956,
+        "p95_s": 10.0,
+        "baseline_p95_s": 0.039,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+        ]
+      },
+      "measured": {
+        "function": "Show recommendations",
+        "baseline": {
+          "attempts": 46,
+          "failure_rate": 0.13,
+          "p95_s": 10.011
+        },
+        "fault": {
+          "attempts": 6,
+          "failure_rate": 0.833,
+          "p95_s": 10.028
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-14:both faults",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": 0.474,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->currency Convert: 2 step(s) x 0.2 s"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 20,
+          "failure_rate": 0.0,
+          "p95_s": 0.088
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 0.49
+        },
+        "affected": false
+      }
+    },
+    {
+      "window": "e3-14:both faults",
+      "function": "Show recommendations",
+      "predicted": {
+        "function": "Show recommendations",
+        "state": "down",
+        "failure_rise": 0.956,
+        "p95_s": 10.0,
+        "baseline_p95_s": 0.039,
+        "delay_s": 0.0,
+        "reasons": [
+          "frontend->recommendation ListRecommendations: no timeout, 96% of attempts wait until the client gives up"
+        ]
+      },
+      "measured": {
+        "function": "Show recommendations",
+        "baseline": {
+          "attempts": 39,
+          "failure_rate": 0.0,
+          "p95_s": 0.029
+        },
+        "fault": {
+          "attempts": 7,
+          "failure_rate": 0.714,
+          "p95_s": 10.029
+        },
+        "affected": true
+      }
+    },
+    {
+      "window": "e3-14:after the first repair",
+      "function": "Place an order",
+      "predicted": {
+        "function": "Place an order",
+        "state": "slowed",
+        "failure_rise": 0.0,
+        "p95_s": 0.474,
+        "baseline_p95_s": 0.074,
+        "delay_s": 0.0,
+        "reasons": [
+          "checkout->currency Convert: 2 step(s) x 0.2 s"
+        ]
+      },
+      "measured": {
+        "function": "Place an order",
+        "baseline": {
+          "attempts": 50,
+          "failure_rate": 0.0,
+          "p95_s": 0.489
+        },
+        "fault": {
+          "attempts": 30,
+          "failure_rate": 0.0,
+          "p95_s": 0.487
+        },
+        "affected": false
+      }
+    }
+  ],
+  "promises": [
+    {
+      "test": "e3-08",
+      "function": "Record orders in accounting",
+      "within_s": 120,
+      "clock": "from the order's confirmation",
+      "frozen_s": 150.0,
+      "predicted": {
+        "late": "orders confirmed in the first 30 s of the freeze",
+        "late_share_of_freeze_orders": 0.2,
+        "lost": 0
+      },
+      "orders_confirmed_while_frozen": 75,
+      "recorded": 75,
+      "lost": 0,
+      "late": 16,
+      "late_share": 0.213,
+      "longest_s": 150.3,
+      "orders": [
+        {
+          "id": "bc17dec4-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859551.24,
+          "in_ledger_after_s": 150.3
+        },
+        {
+          "id": "bd491cf0-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859553.26,
+          "in_ledger_after_s": 148.3
+        },
+        {
+          "id": "be7d58ec-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859555.28,
+          "in_ledger_after_s": 146.2
+        },
+        {
+          "id": "bfb1c3c1-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859557.28,
+          "in_ledger_after_s": 144.2
+        },
+        {
+          "id": "c0e79c91-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859559.35,
+          "in_ledger_after_s": 142.2
+        },
+        {
+          "id": "c21a0f30-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859561.41,
+          "in_ledger_after_s": 140.1
+        },
+        {
+          "id": "c34d0bbc-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859563.31,
+          "in_ledger_after_s": 138.2
+        },
+        {
+          "id": "c47c15a4-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859565.35,
+          "in_ledger_after_s": 136.2
+        },
+        {
+          "id": "c5add683-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859567.32,
+          "in_ledger_after_s": 134.2
+        },
+        {
+          "id": "c6e04b74-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859569.34,
+          "in_ledger_after_s": 132.2
+        },
+        {
+          "id": "c816a75e-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859571.4,
+          "in_ledger_after_s": 130.1
+        },
+        {
+          "id": "c947556a-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859573.36,
+          "in_ledger_after_s": 128.2
+        },
+        {
+          "id": "ca7bde42-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859575.41,
+          "in_ledger_after_s": 126.1
+        },
+        {
+          "id": "cbaaefdd-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859577.36,
+          "in_ledger_after_s": 124.2
+        },
+        {
+          "id": "ccdf0332-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859579.39,
+          "in_ledger_after_s": 122.1
+        },
+        {
+          "id": "ce158fcc-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859581.46,
+          "in_ledger_after_s": 120.1
+        },
+        {
+          "id": "cf3f0357-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859583.37,
+          "in_ledger_after_s": 118.2
+        },
+        {
+          "id": "d0726d83-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859585.4,
+          "in_ledger_after_s": 116.1
+        },
+        {
+          "id": "d1a8d0c1-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859587.46,
+          "in_ledger_after_s": 114.1
+        },
+        {
+          "id": "d2d79edc-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859589.41,
+          "in_ledger_after_s": 112.1
+        },
+        {
+          "id": "d40b5e25-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859591.43,
+          "in_ledger_after_s": 110.1
+        },
+        {
+          "id": "d53fa5d5-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859593.46,
+          "in_ledger_after_s": 108.1
+        },
+        {
+          "id": "d67454e2-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859595.48,
+          "in_ledger_after_s": 106.0
+        },
+        {
+          "id": "d7a3908f-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859597.47,
+          "in_ledger_after_s": 104.1
+        },
+        {
+          "id": "d8d286e6-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859599.47,
+          "in_ledger_after_s": 102.1
+        },
+        {
+          "id": "da145688-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859601.98,
+          "in_ledger_after_s": 99.5
+        },
+        {
+          "id": "db381d50-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859603.47,
+          "in_ledger_after_s": 98.1
+        },
+        {
+          "id": "dc6ed4e4-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859605.51,
+          "in_ledger_after_s": 96.0
+        },
+        {
+          "id": "dda56454-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859607.57,
+          "in_ledger_after_s": 94.0
+        },
+        {
+          "id": "dece85a5-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859609.48,
+          "in_ledger_after_s": 92.0
+        },
+        {
+          "id": "e00864fa-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859611.56,
+          "in_ledger_after_s": 90.0
+        },
+        {
+          "id": "e13a4729-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859613.57,
+          "in_ledger_after_s": 88.0
+        },
+        {
+          "id": "e26c9cb7-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859615.55,
+          "in_ledger_after_s": 86.0
+        },
+        {
+          "id": "e3aa7a74-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859617.67,
+          "in_ledger_after_s": 83.9
+        },
+        {
+          "id": "e4ccd995-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859619.59,
+          "in_ledger_after_s": 81.9
+        },
+        {
+          "id": "e5ff4508-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859621.56,
+          "in_ledger_after_s": 80.0
+        },
+        {
+          "id": "e735fddc-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859623.61,
+          "in_ledger_after_s": 77.9
+        },
+        {
+          "id": "e8691ddb-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859625.59,
+          "in_ledger_after_s": 75.9
+        },
+        {
+          "id": "e999c8b9-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859627.58,
+          "in_ledger_after_s": 74.0
+        },
+        {
+          "id": "eacb98c4-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859629.63,
+          "in_ledger_after_s": 71.9
+        },
+        {
+          "id": "ebfe56c7-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859631.59,
+          "in_ledger_after_s": 69.9
+        },
+        {
+          "id": "ed35114a-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859633.67,
+          "in_ledger_after_s": 67.9
+        },
+        {
+          "id": "ee645d8d-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859635.64,
+          "in_ledger_after_s": 65.9
+        },
+        {
+          "id": "ef9588d6-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859637.63,
+          "in_ledger_after_s": 63.9
+        },
+        {
+          "id": "f0c41ca7-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859639.63,
+          "in_ledger_after_s": 61.9
+        },
+        {
+          "id": "f1f537cc-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859641.62,
+          "in_ledger_after_s": 59.9
+        },
+        {
+          "id": "f32819eb-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859643.62,
+          "in_ledger_after_s": 57.9
+        },
+        {
+          "id": "f45b719d-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859645.65,
+          "in_ledger_after_s": 55.9
+        },
+        {
+          "id": "f58f4968-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859647.65,
+          "in_ledger_after_s": 53.9
+        },
+        {
+          "id": "f6c09b67-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859649.67,
+          "in_ledger_after_s": 51.9
+        },
+        {
+          "id": "f7f09fda-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859651.64,
+          "in_ledger_after_s": 49.9
+        },
+        {
+          "id": "f92982d3-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859653.71,
+          "in_ledger_after_s": 47.8
+        },
+        {
+          "id": "fa588d3f-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859655.7,
+          "in_ledger_after_s": 45.8
+        },
+        {
+          "id": "fb8ceb3a-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859657.72,
+          "in_ledger_after_s": 43.8
+        },
+        {
+          "id": "fcd2d00e-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859660.16,
+          "in_ledger_after_s": 41.4
+        },
+        {
+          "id": "fdef1474-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859661.71,
+          "in_ledger_after_s": 39.8
+        },
+        {
+          "id": "ff22e1a3-f429-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859663.72,
+          "in_ledger_after_s": 37.8
+        },
+        {
+          "id": "0057febb-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859665.78,
+          "in_ledger_after_s": 35.8
+        },
+        {
+          "id": "018afcf9-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859667.75,
+          "in_ledger_after_s": 33.8
+        },
+        {
+          "id": "02bd0707-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859669.77,
+          "in_ledger_after_s": 31.8
+        },
+        {
+          "id": "03ed91f5-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859671.78,
+          "in_ledger_after_s": 29.8
+        },
+        {
+          "id": "051d5fe7-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859673.77,
+          "in_ledger_after_s": 27.8
+        },
+        {
+          "id": "065d4290-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859676.08,
+          "in_ledger_after_s": 25.5
+        },
+        {
+          "id": "07844e80-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859677.78,
+          "in_ledger_after_s": 23.8
+        },
+        {
+          "id": "08b76434-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859679.83,
+          "in_ledger_after_s": 21.7
+        },
+        {
+          "id": "09f1132f-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859681.88,
+          "in_ledger_after_s": 19.6
+        },
+        {
+          "id": "0b1c729d-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859683.81,
+          "in_ledger_after_s": 17.7
+        },
+        {
+          "id": "0c4afd7c-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859685.8,
+          "in_ledger_after_s": 15.7
+        },
+        {
+          "id": "0d826ac9-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859687.88,
+          "in_ledger_after_s": 13.6
+        },
+        {
+          "id": "0eb275bd-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859689.82,
+          "in_ledger_after_s": 11.7
+        },
+        {
+          "id": "0feb8dea-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859691.91,
+          "in_ledger_after_s": 9.6
+        },
+        {
+          "id": "111b1bff-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859693.87,
+          "in_ledger_after_s": 7.7
+        },
+        {
+          "id": "12512ebc-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859695.9,
+          "in_ledger_after_s": 5.6
+        },
+        {
+          "id": "13848061-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859697.95,
+          "in_ledger_after_s": 3.6
+        },
+        {
+          "id": "14b4c018-f42a-11f1-8f9e-66d166ab2a79",
+          "confirmed": 1796859699.93,
+          "in_ledger_after_s": 1.6
+        }
+      ]
+    }
+  ]
+}

@@ -103,9 +103,10 @@ def e3_section(e3: dict[str, Any], predictions: dict[str, Any]) -> list[str]:
             cells.append("right" if not wrong else f"{wrong} wrong")
         name = o["test"].replace(":fault", "")
         out.append(f"| {name} | {w['title']} | {', '.join(o['affected']) or 'none'} | {cells[0]} | {cells[1]} |")
-    out += ["", "Downtime from the fault's start (seconds), per function that went down:", ""]
+    out += ["", "Downtime from the fault's start (seconds), for each function measured down:", ""]
     for test, row in e3["downtime_s"].items():
-        hit = {f: s for f, s in row.items() if s}
+        down = {f for o in e3["outcomes"] if o["test"].split(":")[0] == test for f in o["affected"]}
+        hit = {f: s for f, s in row.items() if f in down}
         out.append(f"- {test}: " + (", ".join(f"{f} {s:g}" for f, s in hit.items()) or "none"))
     for promise in e3.get("promises", []):
         out += [

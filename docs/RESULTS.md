@@ -99,6 +99,55 @@ Stop tests that left a journey down until the services were restarted:
 
 - kafka: user_checkout_single
 
+## Partial faults (E3)
+
+Predictions of both views were committed before E3 ran (plan at 9c5100b,
+[`evidence/e3-predictions.json`](../evidence/e3-predictions.json)). A window is one fault, or one phase of the
+restore-order tests; it is scored like an E1 or E2 test.
+
+| View | Function outages predicted | False alarms | Precision | Recall | Windows exactly right |
+|---|---|---|---|---|---|
+| Evidence (depends on) | 9 of 10 | 14 | 39% | 90% | 5 of 16 |
+| Impact (goes down) | 10 of 10 | 0 | 100% | 100% | 16 of 16 |
+
+| Window | Fault | Measured down | Evidence | Impact |
+|---|---|---|---|---|
+| e3-01 | currency answers 200 ms late | none | 1 wrong | right |
+| e3-02 | currency answers 800 ms late | Place an order | right | right |
+| e3-03 | cart answers 110 ms late | Place an order | 2 wrong | right |
+| e3-04 | kafka answers 2 s late | none | 3 wrong | right |
+| e3-05 | email frozen | Place an order | 1 wrong | right |
+| e3-06 | ad frozen | Show ads | right | right |
+| e3-07 | recommendation frozen | Show recommendations | right | right |
+| e3-08 | accounting frozen for 150 s | none | 1 wrong | right |
+| e3-09 | fraud-detection frozen for 60 s | none | 1 wrong | right |
+| e3-10 | 1 charge in 10 fails | none | 1 wrong | right |
+| e3-11 | half the charges fail | Place an order | right | right |
+| e3-12 | 1 EmptyCart in 4 hangs | Place an order | 2 wrong | right |
+| e3-13:both faults | currency 200 ms late and recommendation frozen; currency repaired first | Show recommendations | 1 wrong | right |
+| e3-13:after the first repair | currency 200 ms late and recommendation frozen; currency repaired first | Show recommendations | right | right |
+| e3-14:both faults | currency 200 ms late and recommendation frozen; recommendation repaired first | Show recommendations | 1 wrong | right |
+| e3-14:after the first repair | currency 200 ms late and recommendation frozen; recommendation repaired first | none | 1 wrong | right |
+
+Downtime from the fault's start (seconds), for each function measured down:
+
+- e3-01: none
+- e3-02: Place an order 60.8
+- e3-03: Place an order 61.1
+- e3-04: none
+- e3-05: Place an order 59.7
+- e3-06: Show ads 60
+- e3-07: Show recommendations 60.1
+- e3-08: none
+- e3-09: none
+- e3-10: none
+- e3-11: Place an order 58.9
+- e3-12: Place an order 61.9
+- e3-13: Show recommendations 120.1
+- e3-14: Show recommendations 60.1
+
+Promise (e3-08): Record orders in accounting within 120 s, from the order's confirmation. 75 orders confirmed while accounting was frozen: 75 recorded, 0 lost, 16 late (longest 150.3 s).
+
 ## Agent evaluation
 
 | How the model answered | Correct | Median seconds | Output tokens per answer | Tool calls | Prompt tokens |

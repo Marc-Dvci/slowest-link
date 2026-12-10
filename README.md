@@ -3,7 +3,7 @@
 **Slowest Link finds the recovery promises a system can't keep: it checks each promise in a continuity plan against everything the function depends on, and shows the path that breaks it.**
 
 [![Tests](https://github.com/Marc-Dvci/slowest-link/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/slowest-link/actions/workflows/tests.yml)
-[![Decision core coverage](https://img.shields.io/badge/decision%20core%20coverage-98%25-brightgreen)](#run-it)
+[![Decision core coverage](https://img.shields.io/badge/decision%20core%20coverage-97%25-brightgreen)](#run-it)
 [![CodeQL](https://github.com/Marc-Dvci/slowest-link/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/slowest-link/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Live page](https://img.shields.io/badge/live-page-003688)](https://marc-dvci.github.io/slowest-link/)
@@ -16,7 +16,7 @@ In business-continuity audits I worked on, recovery times were set one applicati
 
 | Live page | Built with | Store | Headline result |
 |---|---|---|---|
-| [Open it](https://marc-dvci.github.io/slowest-link/) (Relate runs in the tab) | Relate by Neo4j 1.4.0: Python, CLI, MCP, WebAssembly | Markdown directory store, [`plan/`](plan/) | Stopping 20 components of the OpenTelemetry demo shop took a function down 40 times: it predicted 39, with 4 false alarms; the architecture diagram alone raised 91 |
+| [Open it](https://marc-dvci.github.io/slowest-link/) (Relate runs in the tab) | Relate by Neo4j 1.4.0: Python, CLI, MCP, WebAssembly | Markdown directory store, [`plan/`](plan/) | Stopping 20 components of the OpenTelemetry demo shop took a function down 40 times: it predicted 39, with 4 false alarms; the architecture diagram alone raised 91. On 14 partial faults (slow, frozen, failing calls), its impact view named all 10 function outages with no false alarm |
 
 [For judges](#for-judges) · [See it work](#see-it-work) · [Use case](#use-case) · [How it uses Relate](#how-it-uses-relate) · [Agents](#agents) · [Results](#results) · [Run it](#run-it) · [Where the data lives](#where-the-data-lives)
 
@@ -25,10 +25,10 @@ In business-continuity audits I worked on, recovery times were set one applicati
 | Criterion | Where it is answered |
 |---|---|
 | Relate and connected context | [How it uses Relate](#how-it-uses-relate): the answers are path aggregates computed in Cypher on Relate ([`slowest_link/checks.py`](slowest_link/checks.py)); the plan is a Markdown vault Relate opens as a graph; the same queries run in the CLI, the MCP server and the browser ([parity check](web/test/parity.mjs)) |
-| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, agent skill and hook, CI guard, browser page, Docker images; 146 tests and 12 browser tests |
-| Usefulness | [Use case](#use-case), [Results](#results): every finding comes from the OpenTelemetry Astronomy Shop run unmodified, its traces and 34 outage tests on it; an open upstream issue reports the order loss the Kafka test measured; 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise |
+| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, agent skill and hook, CI guard, browser page, Docker images; 178 tests and 12 browser tests |
+| Usefulness | [Use case](#use-case), [Results](#results): every finding comes from the OpenTelemetry Astronomy Shop run unmodified, its traces and 34 outage tests on it; an open upstream issue reports the order loss the Kafka test measured; 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise; [14 partial faults](#partial-faults-depends-on-or-goes-down) predicted before they ran, 10 of 10 outages with no false alarm, and the right fault to repair first |
 | Documentation and reproducibility | [Run it](#run-it) needs no keys and no Docker; [`experiments/PROTOCOL.md`](experiments/PROTOCOL.md) and the committed evidence reproduce every number |
-| Creativity | A recovery promise checked as a path through a graph, with three kinds of evidence on each edge: declared, observed, proved by a test |
+| Creativity | A recovery promise checked as a path through a graph, with three kinds of evidence on each edge: declared, observed, proved by a test; and a view that tells a function that depends on a component from one the component's fault takes down |
 | AI and agentic capabilities | [Agents](#agents): MCP tools, an agent skill, a coding-agent hook that blocks a promise-breaking change, and a measured agent evaluation |
 
 ## See it work
@@ -75,6 +75,8 @@ Slowest Link is for the continuity lead who signs the annual recovery test plan,
                     survives_without}]->(:Service|:Datastore|:Queue)
 (:Service|:Datastore|:Queue {recovery_min, owner, description})           a component and its recovery time
 (:Test {date, kind, affected, recovery_s})-[:EXERCISED]->(component)      an outage test on the running system
+(:Service)-[:INVOKES {journey, operation, calls, steps,                   one operation a journey calls, how often,
+                      timeout_s, on_error, waits_for}]->(component)       and how its caller handles a failure
 ```
 
 Each `CALLS` edge carries three kinds of evidence. `declared`: the published architecture shows it. `observed` and `journeys`: traces show it, and for which functions. `survives_without`: an outage test proved the function keeps working without it. Three views read the same graph:
@@ -84,10 +86,11 @@ Each `CALLS` edge carries three kinds of evidence. `declared`: the published arc
 | Plan | The function's own `USES` list, one component at a time | How plans are checked today |
 | Architecture | Every declared call, followed through | Everything that could matter |
 | Evidence | Calls in the function's own traces, synchronous, minus calls a test proved survivable | What the running system does |
+| Impact | Each journey's operations (`INVOKES`), with the steps it waits for and each caller's timeout and error handling | Which functions a slow, frozen or partly failing component takes down |
 
 | Relate surface | What it does here |
 |---|---|
-| Python, embedded (`relate-db`) | Every check: acyclic variable-length paths, path sums with `reduce`, `EXISTS` subqueries, per-view edge filters ([`checks.py`](slowest_link/checks.py)) |
+| Python, embedded (`relate-db`) | Every check: acyclic variable-length paths, path sums with `reduce`, `EXISTS` subqueries, per-view edge filters ([`checks.py`](slowest_link/checks.py)); the impact view follows `INVOKES` paths whose callers fail with the callee ([`impact.py`](slowest_link/impact.py)) |
 | Markdown directory store | The plan itself, [`plan/`](plan/): notes with frontmatter properties and `[[wikilinks]]`; hand edits are picked up at the next open |
 | Full-text index and `SEARCH` | The what-if maps an outage notice to components ([`whatif.py`](slowest_link/whatif.py)) |
 | Read-only open | The MCP tools and the guard never write to the plan; Relate refuses a write on a read-only open |
@@ -114,14 +117,14 @@ Plain code decides every finding, in Cypher on Relate. Models read and explain, 
 
 1. **Seed.** [`sources/`](sources/) holds the plan's inputs: the shop's published service diagram (34 declared calls between deployed components), a business impact analysis (9 functions with their promises and supporting components) and the recovery objective of each of 20 components. `python -m slowest_link seed` writes them into the vault.
 2. **Observe.** The shop ran under its own load generator, and 1,037 traces were exported from Jaeger ([`evidence/e0-traces/`](evidence/e0-traces/)). A trace's root span names its journey, so each call is recorded with the functions it serves. Producer spans make asynchronous calls, and work below a Kafka consumer serves the consumer's function.
-3. **Test.** Each of the 20 components was stopped for 60 seconds, and each of 14 failure flags was turned on, while a prober replayed every journey through the front door. The predictions of all three views were committed before any test ran ([`evidence/predictions.json`](evidence/predictions.json)).
+3. **Test.** Each of the 20 components was stopped for 60 seconds, and each of 14 failure flags was turned on, while a prober replayed every journey through the front door. The predictions of all three views were committed before any test ran ([`evidence/predictions.json`](evidence/predictions.json)). Then 14 partial faults ran, with the impact view's predictions committed and timestamped first ([`evidence/e3-predictions.json`](evidence/e3-predictions.json)).
 4. **Check.** Broken promises, restore chains, plan gaps, hidden and unseen calls, untested components, shared points, what-if and guard.
 
 ## Agents
 
 | Piece | What the agent gets |
 |---|---|
-| MCP server, `python -m slowest_link mcp` ([`.mcp.json`](.mcp.json)) | Eight tools: `check_promises`, `explain_function`, `functions_depending_on`, `what_if`, `check_new_call`, `list_functions`, `get_schema` and a read-only `read_cypher` |
+| MCP server, `python -m slowest_link mcp` ([`.mcp.json`](.mcp.json)) | Nine tools: `check_promises`, `explain_function`, `functions_depending_on`, `what_if`, `impact_of`, `check_new_call`, `list_functions`, `get_schema` and a read-only `read_cypher` |
 | Agent skill ([`.claude/skills/slowest-link/SKILL.md`](.claude/skills/slowest-link/SKILL.md), [`AGENTS.md`](AGENTS.md)) | When to use each tool, the evidence view by default, and the rule that every number comes from a tool |
 | Coding-agent hook ([`.claude/settings.json`](.claude/settings.json)) | After an agent edits a note in `plan/`, the guard compares it with `HEAD`; a broken promise comes back to the agent as feedback ([a real session](examples/agent-session.md)) |
 | CI guard ([`plan-guard.yml`](.github/workflows/plan-guard.yml)) | A pull request that breaks a promise or makes one worse fails, with the path on the run page |
@@ -192,7 +195,7 @@ the stop took down and no other.
 
 The 14 failure flags inject partial faults (a failure rate, a slowdown). The evidence view predicted every function a
 flag took down, 9 of 9, with 16 false alarms where the fault stayed below the threshold; the architecture view raised
-92.
+92. Telling those apart is the impact view's work: see [Partial faults](#partial-faults-depends-on-or-goes-down).
 
 The tests also corrected the graph, and the corrections are reviewable diffs in [`plan/`](plan/):
 
@@ -214,6 +217,50 @@ The scores above compare the tests with the predictions I committed at
 change to the plan's component notes: `git diff 8211f9f HEAD -- plan/Service` shows exactly those three. A test takes
 them out of today's plan and gets all 102 frozen predictions back; with them in, 5 evidence-view predictions change
 ([`test_claims.py`](tests/test_claims.py)).
+
+### Partial faults: depends on, or goes down
+
+Many incidents are smaller than a stop: a component answers late, freezes, or fails some of its calls. The evidence
+view says which functions depend on the component, and treats every fault as a full stop. The impact view says which
+functions the fault takes down. It reads each journey's operation-level calls from the traces (`INVOKES`: which
+operation, how many calls, how many steps one after another) and how each caller handles a failure, from the shop's
+code ([`sources/call-handling.csv`](sources/call-handling.csv)): checkout gives email 1 second and places the order
+anyway; it waits only until its Kafka message is written. A function goes down when the expected rise in failed
+attempts, or the expected 95th-percentile latency, crosses the bars the outage tests use.
+
+Fourteen new faults then ran on the shop: four slow components, three frozen ones, two frozen consumers, three failure
+flags at partial strength, and two faults repaired in opposite orders. Both views' predictions were committed at
+[`673e339`](https://github.com/Marc-Dvci/slowest-link/commit/673e339) and timestamped with OpenTimestamps
+([`e3-predictions.json.ots`](evidence/e3-predictions.json.ots)) before the first test.
+
+| View | Function outages predicted | False alarms | Windows exactly right |
+|---|---|---|---|
+| Evidence (depends on) | 9 of 10 | 14 | 5 of 16 |
+| **Impact (goes down)** | **10 of 10** | **0** | **16 of 16** |
+
+- With cart answering 110 ms late, the impact view expected "Add to cart" at 0.70 s and "View cart" at 0.24 s, both
+  under the 1-second bar, and "Place an order", which waits for cart in 12 steps, above it. The prober measured 0.70 s,
+  0.24 s, and orders down. The evidence view expected all three down.
+- With email frozen, checkout waited its 1-second timeout on every order, then placed it: orders went from 0.18 s to
+  1.25 s. The evidence view, which a stop test had taught that orders survive without email, expected nothing.
+- With Kafka answering 2 seconds late, no function went down, as the impact view expected; the evidence view expected
+  three. One charge in ten failing raised failed orders by 10 points, under the bar; half of them failing, by 47.
+
+The impact view also ranks the repairs. With currency answering 200 ms late and recommendation frozen at the same time,
+the what-if, which orders components by what they call, lists currency first and counts "Place an order" among the
+functions reached; the impact view lists recommendation first, because the delay on currency takes no function down. Repaired in the what-if's order, "Show recommendations"
+stayed down 120 seconds from the fault's start; in the impact view's order, 60 seconds. "Place an order" stayed up both
+times.
+
+It also says how late, counted from where a promise starts. Accounting was frozen for 150 seconds, against a promise
+that every order reaches the ledger within 120 seconds of its confirmation. The impact view expected the orders
+confirmed in the first 30 seconds of the freeze, one in five, to be late, and none lost. Of the 75 orders confirmed
+while accounting was frozen, all 75 reached the ledger, and 16 (21%) were late; the longest arrived 150 seconds after
+its confirmation.
+
+Every window, the downtime of each function from the fault's start, and the predicted against measured latencies are
+in [`docs/RESULTS.md`](docs/RESULTS.md); the procedure is section E3 of
+[`experiments/PROTOCOL.md`](experiments/PROTOCOL.md).
 
 > [!IMPORTANT]
 > What is real: the system is the OpenTelemetry Astronomy Shop 3.1.0, run unmodified in Docker; the declared calls are its published architecture; the traces, outage tests and recovery times were measured on it. The promises, the plan's component lists and the recovery objectives are the plan's inputs, as a continuity team writes them ([`sources/`](sources/)).
@@ -243,6 +290,7 @@ python -m slowest_link check                       # every check, every view
 python -m slowest_link explain "View cart"         # one function: slowest link and restore chain
 python -m slowest_link whatif "Our managed PostgreSQL database is down. Estimated restore: 3 hours."
 python -m slowest_link guard --call "frontend->product-catalog" --for "Browse the shop"
+python -m slowest_link impact currency:delay:0.2 recommendation:hang   # which functions go down, what to repair first
 python -m http.server 8080 --directory web         # the browser page, http://localhost:8080
 ```
 
@@ -252,6 +300,7 @@ python -m http.server 8080 --directory web         # the browser page, http://lo
 python -m slowest_link explain "Place an order"      # slowest link: email, 1 h [ok], then astronomy-db, 4 h [BROKEN]
 python -m slowest_link whatif "Kafka is down for 3 hours"   # [BROKEN] Place an order: promises 1 h, out 3 h (through kafka)
 python -m slowest_link guard --call "frontend->product-catalog" --for "Browse the shop"   # NEW    Browse the shop: promises 1 h, restore chain 5 h
+python -m slowest_link impact email:hang             # DOWN  Place an order: down; failures +0%, p95 1.07 s (healthy 0.07 s)
 ```
 
 The first shows the same function in the plan's view (every listed component recovers within the hour) and through
@@ -268,7 +317,7 @@ relate --read-only --database plan "MATCH (f:Function) RETURN f.name, f.promise_
 relate serve --mcp stdio --database plan --read-only      # Relate's own MCP server on the plan
 ```
 
-Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 146 tests run in a new random order each time; they cover 98% of the decision core's lines and 92% of its branches, and CI fails below 90%. `cd web && npm ci && node test/parity.mjs` checks that the browser code gives the command line's answers on Relate's WebAssembly build, 28 of 28 cases. `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 12 tests of every section, including an axe-core scan with no serious accessibility violation.
+Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 178 tests run in a new random order each time; they cover 97% of the decision core's lines and 92% of its branches, and CI fails below 90%. `cd web && npm ci && node test/parity.mjs` checks that the browser code gives the command line's answers on Relate's WebAssembly build, 28 of 28 cases. `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 12 tests of every section, including an axe-core scan with no serious accessibility violation.
 
 To repeat the experiments on your own machine (Docker, about 8 GB of images), follow [`experiments/PROTOCOL.md`](experiments/PROTOCOL.md).
 
@@ -278,7 +327,7 @@ To repeat the experiments on your own machine (Docker, about 8 GB of images), fo
 |---|---|
 | [`plan/`](plan/) | **The persistent Relate store**: a Markdown directory store, one note per function, component and test |
 | [`sources/`](sources/) | The plan's inputs: the published service diagram, the business impact analysis, the recovery objectives |
-| [`evidence/`](evidence/) | Traces (E0), frozen predictions, outage test records (E1, E2), scores and the agent evaluation |
+| [`evidence/`](evidence/) | Traces (E0), frozen predictions, outage test records (E1, E2, E3), scores and the agent evaluation |
 | [`web/data/`](web/data/) | The vault exported to one Cypher script, and the check queries, for the browser page |
 
 ## Claims
@@ -299,12 +348,17 @@ To repeat the experiments on your own machine (Docker, about 8 GB of images), fo
 | `functions_depending_on` names the functions a component can stop, with the path, in each view | [`checks.py`](slowest_link/checks.py), [`mcp_server.py`](slowest_link/mcp_server.py) | [`test_cli.py`](tests/test_cli.py) |
 | While Kafka was down, checkout confirmed 24 orders and none reached the ledger; the 20 confirmed before did | [`run_tests.py`](experiments/run_tests.py) | [`test_claims.py`](tests/test_claims.py) |
 | 9,020 of 10,000 random plans that pass today's check still have a slowest link past a promise | [`sensitivity.py`](experiments/sensitivity.py) | [`test_claims.py`](tests/test_claims.py) |
+| On 14 partial faults, the impact view named all 10 function outages with no false alarm; the evidence view, 9 with 14 | [`impact.py`](slowest_link/impact.py), [`score_e3.py`](experiments/score_e3.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
+| The E3 predictions are the file timestamped before the first test | [`e3_predict.py`](experiments/e3_predict.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
+| Repairing first the fault that takes a function down cut its downtime from 120 to 60 seconds | [`impact.py`](slowest_link/impact.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
+| A 150-second freeze of accounting made 16 of 75 orders late against a 120-second promise, and lost none | [`score_e3.py`](experiments/score_e3.py) | [`test_e3_claims.py`](tests/test_e3_claims.py) |
+| The operation-level edges in the plan are what the committed traces give | [`operations.py`](slowest_link/operations.py) | [`test_impact.py`](tests/test_impact.py) |
 
 ## Layout
 
-- `slowest_link/` the checks (`checks.py`), trace derivation (`traces.py`), what-if (`whatif.py`), guard (`guard.py`), evidence writer (`evidence.py`), scoring (`scoring.py`), MCP server and CLI
+- `slowest_link/` the checks (`checks.py`), trace derivation (`traces.py`, `operations.py`), what-if (`whatif.py`), impact view (`impact.py`), guard (`guard.py`), evidence writer (`evidence.py`), scoring (`scoring.py`), MCP server and CLI
 - `plan/` the Relate vault; `sources/` its inputs; `evidence/` everything measured
-- `experiments/` the trace export, the prober, the test runner and the agent evaluation
+- `experiments/` the trace export, the prober, the test runners (E1 and E2, E3) and the agent evaluation
 - `web/` the browser page and its parity check; `tests/` the test suite
 
 ## License

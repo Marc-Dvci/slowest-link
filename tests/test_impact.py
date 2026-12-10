@@ -170,7 +170,9 @@ def test_a_delay_past_the_callers_timeout_costs_the_timeout() -> None:
 def test_errors_a_caller_ignores_do_not_travel_up() -> None:
     with open_store(VAULT, read_only=True) as conn:
         order = impact.predict(conn, [Fault("email", "errors", share=1.0)])["Place an order"]
-        emptied = impact.predict(conn, [Fault("cart", "errors", share=1.0, operations=("EmptyCart",))])["Place an order"]
+        emptied = impact.predict(conn, [Fault("cart", "errors", share=1.0, operations=("EmptyCart",))])[
+            "Place an order"
+        ]
     assert not order.down and any("carries on" in r for r in order.reasons)
     assert not emptied.down  # checkout drops EmptyCart's error (main.go:381)
 
@@ -195,7 +197,42 @@ def test_faults_round_trip_through_their_dict_form() -> None:
 def test_a_consumer_trace_counts_its_own_journey() -> None:
     from slowest_link.operations import Invocation
 
-    inv = Invocation("consumer:accounting", "Record orders in accounting", "accounting", "astronomy-db", "query", "sync")
+    inv = Invocation(
+        "consumer:accounting", "Record orders in accounting", "accounting", "astronomy-db", "query", "sync"
+    )
     assert inv.steps_p95 == 0 and inv.calls_per_attempt == 0.0
     inv.attempts, inv.calls, inv.steps = 4, 4, [1, 1, 1, 1]
     assert inv.steps_p95 == 1 and inv.to_dict()["calls_per_attempt"] == 1.0
+
+
+def test_import_operations_rebuilds_the_committed_edges_and_baselines(tmp_path: Path) -> None:
+    import shutil
+
+    copy = tmp_path / "plan"
+    shutil.copytree(VAULT, copy, ignore=shutil.ignore_patterns("*.cypherlite.writer"))
+    summary = tmp_path / "ops.json"
+    assert main(["import-operations", "--vault", str(copy), "--date", "2026-11-14", "--summary", str(summary)]) == 0
+    query = (
+        "MATCH (a)-[i:INVOKES]->(b) RETURN i.journey AS j, a.name AS a, b.name AS b, i.operation AS op, i.calls AS c, "
+        "i.steps AS s, i.timeout_s AS t, i.on_error AS e, i.waits_for AS w ORDER BY j, a, b, op"
+    )
+    baselines = "MATCH (f:Function) RETURN f.name AS f, f.baseline_p95_s AS p, f.measured_journey AS j ORDER BY f"
+    with open_store(VAULT, read_only=True) as conn:
+        committed = (rows(conn, query), rows(conn, baselines))
+    with open_store(copy, read_only=True) as conn:
+        rebuilt = (rows(conn, query), rows(conn, baselines))
+    assert rebuilt == committed
+    assert len(json.loads(summary.read_text(encoding="utf-8"))["invocations"]) == 70
+
+
+def test_traces_without_spans_or_without_a_known_journey_are_skipped() -> None:
+    assert operation_name({"operationName": "x"}, {"rpc.method": "Charge"}, "server") == "Charge"
+    stray = {
+        "traceID": "t",
+        "processes": {"p1": {"serviceName": "frontend"}},
+        "spans": [{"spanID": "a", "operationName": "not_a_journey", "processID": "p1", "startTime": 0, "duration": 1}],
+    }
+    assert (
+        derive_operations([{"traceID": "e", "spans": []}, stray], {"user_index": "Browse the shop"}, {}, {"frontend"})
+        == []
+    )
